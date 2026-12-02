@@ -990,6 +990,7 @@ aside{display:flex;flex-direction:column;min-height:0;min-width:0;border-right:1
 @media (prefers-reduced-motion:reduce){body.peek aside{transition:none}}
 #hubBox header .hnick{margin-left:auto;margin-right:8px;border:1px solid #D5D5D5;background:#fff;border-radius:999px;padding:4px 12px;font-size:13px;font-weight:700;color:#000;width:auto;height:auto}
 @media (max-width:600px){body.has-nick #nickBtn{display:none}}
+.osmtiles{filter:grayscale(.85) brightness(1.06) contrast(.92)}
 @media (max-width:860px){
   .app{grid-template-columns:minmax(0,1fr);grid-template-rows:auto minmax(0,1fr)}
   header{flex-wrap:wrap;gap:8px;padding:9px 12px}
@@ -1529,7 +1530,7 @@ function initMap(){
   L.control.zoom({position:'bottomright'}).addTo(map);
   map.fitBounds(BOUNDS);
   if(!IS_ARTIFACT){
-    var tiles=L.tileLayer('https://{s}.basemaps.cartocdn.com/rastertiles/voyager/{z}/{x}/{y}{r}.png',{maxZoom:19,subdomains:'abcd',attribution:'&copy; <a href="https://www.openstreetmap.org/copyright" target="_blank">OpenStreetMap</a> &copy; <a href="https://carto.com/attributions" target="_blank">CARTO</a>'}).addTo(map);
+    var tiles=L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png',{maxZoom:19,className:'osmtiles',attribution:'&copy; <a href="https://www.openstreetmap.org/copyright" target="_blank">OpenStreetMap</a> contributors'}).addTo(map);
     tiles.on('tileload',function(){if(!tilesOk){tilesOk=true;drawLabels();}});
     setTimeout(function(){if(!tilesOk){map.removeLayer(tiles);$('map').classList.add('schem');drawRoads(true);}else drawRoads(false);},3500);
   }else{
