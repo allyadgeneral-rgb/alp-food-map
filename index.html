@@ -711,6 +711,18 @@ header{grid-column:1/-1;display:flex;align-items:center;gap:16px;padding:12px 22
 @media (hover:none){[data-tip]::after{display:none}}
 aside{display:flex;flex-direction:column;min-height:0;min-width:0;border-right:1px solid var(--line);background:#fff}
 .side{overflow-y:auto;flex:1;min-height:0}
+.filtTgl{display:none}
+body.searching .side{display:flex;flex-direction:column}
+body.searching .side>*{flex-shrink:0}
+body.searching .side>.sidebar-head{order:0}
+body.searching .side>.stHead{order:1}
+body.searching .side>.resultbar{order:2}
+body.searching .side>.list{order:3;padding-bottom:0!important}
+body.searching .side>.filtTgl{order:4;display:flex;justify-content:space-between;align-items:center;margin:14px 16px 6px;padding:12px 14px;border:1px solid #D5D5D5;background:#F2F2F2;font:inherit;font-size:14px;font-weight:700;color:#000;cursor:pointer;text-align:left}
+body.searching .side>.sec{order:5;display:none}
+body.searching.show-filt .side>.sec{display:block}
+body.searching.show-filt .filtTgl span{transform:rotate(180deg)}
+body.searching .side>.about,body.searching .side>.copyright{order:6}
 .sec{padding:16px 18px 4px}
 .sec h3{margin:0 0 10px;font-size:13px;font-weight:700;letter-spacing:.06em;display:flex;justify-content:space-between;align-items:center}
 .sec h3 .num{display:inline-grid;place-items:center;width:20px;height:20px;border-radius:50%;background:#000;color:#fff;font-size:11px;margin-right:7px;font-family:Outfit}
@@ -1047,6 +1059,7 @@ aside{display:flex;flex-direction:column;min-height:0;min-width:0;border-right:1
   <aside>
     <div class="side" id="side">
       <div class="sidebar-head"><span>📋 店家清單與篩選</span><button id="sideClose">收起 ✕</button></div>
+      <button class="filtTgl" id="filtTgl" type="button">⚙️ 調整篩選條件（區域、類型、營業中）<span>▾</span></button>
       <section class="sec">
         <h3><span><span class="num">1</span>去哪一帶？</span></h3>
         <div class="chips" id="zoneChips" style="margin-bottom:12px"></div>
@@ -1457,6 +1470,9 @@ function cardHTML(s){
 }
 function render(opt){
   opt=opt||{};
+  var wasS=document.body.classList.contains('searching');document.body.classList.toggle('searching',!!state.q);
+  if(!!state.q!==wasS)document.body.classList.remove('show-filt');
+  if(state.q!==render._q){render._q=state.q;if(state.q){var sd=$('side');if(sd)sd.scrollTop=0;}}
   var r=filtered(),ids={};r.forEach(function(s){ids[s.id]=1;});
   $('count').textContent=r.length;$('sideCnt').textContent=r.length;$('edgeCnt').textContent=r.length;
   var now=taipeiNow();$('nowtxt').textContent='（台北 週'+WD[now.day]+' '+String(Math.floor(now.min/60)).padStart(2,'0')+':'+String(now.min%60).padStart(2,'0')+'）';
@@ -2491,7 +2507,7 @@ function bind(){
   document.querySelector('aside').addEventListener('mouseleave',function(){if(document.body.classList.contains('peek'))closePeek();});
   $('side').addEventListener('change',function(e){if(e.target.tagName==='SELECT'&&document.body.classList.contains('peek'))setTimeout(function(){e.target.blur();closePeek(600);},50);});
   window.addEventListener('resize',function(){setHH();var pinned=document.body.classList.contains('side-open');document.body.classList.toggle('peek',!pinned&&canPeek());});
-  $('nickBtn').onclick=function(){openNick();};$('hubNick').onclick=function(){openNick();};$('nkSave').onclick=saveNick;$('nkLater').onclick=$('nkclose').onclick=function(){nickCb=null;$('nickBox').classList.remove('show');};
+  $('filtTgl').onclick=function(){document.body.classList.toggle('show-filt');};$('nickBtn').onclick=function(){openNick();};$('hubNick').onclick=function(){openNick();};$('nkSave').onclick=saveNick;$('nkLater').onclick=$('nkclose').onclick=function(){nickCb=null;$('nickBox').classList.remove('show');};
   $('nkIn').addEventListener('keydown',function(e){if(e.key==='Enter'){e.preventDefault();saveNick();}});
   document.addEventListener('keydown',function(e){if(e.key==='Escape'&&$('nickBox').classList.contains('show')){$('nickBox').classList.remove('show');e.stopImmediatePropagation();return;}},true);
   document.addEventListener('keydown',function(e){if(e.key==='Escape'){if($('lightbox').classList.contains('show'))$('lightbox').classList.remove('show');else if(document.querySelector('#diceBox.show,#puzzleBox.show,#noteBox.show,#pendBox.show,#rollBox.show,#hubBox.show,#grpBox.show,#pollBox.show,#revBox.show'))document.querySelectorAll('#diceBox,#puzzleBox,#noteBox,#pendBox,#rollBox,#hubBox,#grpBox,#pollBox,#revBox').forEach(function(x){x.classList.remove('show');});else if(picking)endPick();else if($('welcome').classList.contains('show'))$('welcome').classList.remove('show');else if($('modal').classList.contains('show'))$('modal').classList.remove('show');else closeDetail();}});
