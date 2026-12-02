@@ -1,0 +1,50 @@
+rules_version = '2';
+// 北大周邊美食地圖：Firestore 安全規則
+// ⚠️ 請把下面的 CHANGE_ME_ADMIN_PASSWORD 改成只有你知道的密碼（英數字，至少 12 碼）
+service cloud.firestore {
+  match /databases/{database}/documents {
+    function signedIn() { return request.auth != null; }
+    function own(uid) { return signedIn() && request.auth.uid == uid; }
+    function isAdmin() { return signedIn() && exists(/databases/$(database)/documents/admins/$(request.auth.uid)); }
+    function okBody() { return request.resource.data.j is string && request.resource.data.j.size() < 800000 && request.resource.data.by == request.auth.uid; }
+
+    // 管理者：用「網址?admin=密碼」開一次網站就會登記這台裝置
+    match /admins/{uid} {
+      allow read: if own(uid);
+      allow create: if own(uid) && request.resource.data.key == 'CHANGE_ME_ADMIN_PASSWORD';
+      allow update, delete: if false;
+    }
+
+    // 暱稱
+    match /profiles/{uid} {
+      allow read: if signedIn();
+      allow write: if own(uid) && request.resource.data.name is string && request.resource.data.name.size() <= 20;
+    }
+
+    // 同事新增的店家、揪團、投票、評價、探索排行：每個人只能改自己的那一筆，管理者可以改全部
+    match /userStores/{uid} { allow read: if signedIn(); allow write: if (own(uid) && okBody()) || isAdmin(); }
+    match /groups/{uid}     { allow read: if signedIn(); allow write: if (own(uid) && okBody()) || isAdmin(); }
+    match /groupJoins/{uid} { allow read: if signedIn(); allow write: if (own(uid) && okBody()) || isAdmin(); }
+    match /polls/{uid}      { allow read: if signedIn(); allow write: if (own(uid) && okBody()) || isAdmin(); }
+    match /pollVotes/{uid}  { allow read: if signedIn(); allow write: if (own(uid) && okBody()) || isAdmin(); }
+    match /reviews/{uid}    { allow read: if signedIn(); allow write: if (own(uid) && okBody()) || isAdmin(); }
+    match /board/{uid}      { allow read: if signedIn(); allow write: if (own(uid) && okBody()) || isAdmin(); }
+
+    // 貼網址新增店家：自己看得到自己的，管理者看得到全部
+    match /pendingUrls/{uid} { allow read: if own(uid) || isAdmin(); allow write: if (own(uid) && okBody()) || isAdmin(); }
+
+    // 路線補充資訊：只有管理者能改
+    match /storeNotes/{id} { allow read: if signedIn(); allow write: if isAdmin(); }
+
+    // 個人探索紀錄
+    match /data/users/{uid}/{doc} { allow read, write: if own(uid); }
+
+    // 菜單照片
+    match /blobs/{id} {
+      allow read: if signedIn();
+      allow create: if signedIn() && request.resource.data.by == request.auth.uid && request.resource.data.d is string && request.resource.data.d.size() < 900000;
+      allow delete: if isAdmin() || (signedIn() && resource.data.by == request.auth.uid);
+      allow update: if false;
+    }
+  }
+}

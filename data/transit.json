@@ -1,0 +1,532 @@
+{
+"updated": "2026-11-30",
+"source": {
+"name": "Google Maps（places_search）",
+"checked": "2026-11-30"
+},
+"items": [
+{
+"id": "yb00",
+"type": "youbike",
+"name": "建國北路旁",
+"near": "建國北路",
+"street": "建國北路",
+"lat": 25.05959,
+"lng": 121.53682,
+"placeId": "ChIJuymzq1ipQjQR6aRaE1kfcGY"
+},
+{
+"id": "yb01",
+"type": "youbike",
+"name": "建國長春路口（高架橋下）",
+"near": "長春路・建國北路口",
+"street": "建國北路",
+"lat": 25.05469,
+"lng": 121.53686,
+"placeId": "ChIJnaAv-F-pQjQRSKJLmh7nfaQ"
+},
+{
+"id": "yb02",
+"type": "youbike",
+"name": "南京建國路口（高架橋下）",
+"near": "南京東路・建國北路口",
+"street": "建國北路",
+"lat": 25.05214,
+"lng": 121.5368,
+"placeId": "ChIJdeAzJmCpQjQR-h2L7hasnW0"
+},
+{
+"id": "yb03",
+"type": "youbike",
+"name": "民權建國路口（公園旁）",
+"near": "民權東路・建國北路口",
+"street": "建國北路",
+"lat": 25.06251,
+"lng": 121.53765,
+"placeId": "ChIJV-WzmuKrQjQR7sq729AFumw"
+},
+{
+"id": "yb04",
+"type": "youbike",
+"name": "榮星花園附近",
+"near": "錦州街・龍江路口",
+"street": "龍江路",
+"lat": 25.06045,
+"lng": 121.54077,
+"placeId": "ChIJG_nTpOOrQjQRROXA8l7VlWg"
+},
+{
+"id": "yb05",
+"type": "youbike",
+"name": "興安街・合江街口附近",
+"near": "興安街・合江街口",
+"street": "興安街",
+"lat": 25.05619,
+"lng": 121.53949,
+"placeId": "ChIJZ2ierOGrQjQRs94w7zGtdHE"
+},
+{
+"id": "yb06",
+"type": "youbike",
+"name": "長春龍江路口",
+"near": "長春路・龍江路口",
+"street": "長春路",
+"lat": 25.05473,
+"lng": 121.54026,
+"placeId": "ChIJJ0x38-CrQjQRV1bybtzyNS0"
+},
+{
+"id": "yb07",
+"type": "youbike",
+"name": "南京東路・遼寧街口附近",
+"near": "南京東路・遼寧街口",
+"street": "遼寧街",
+"lat": 25.05253,
+"lng": 121.54256,
+"placeId": "ChIJhWH5AN6rQjQRH8yKk75-nYM"
+},
+{
+"id": "yb08",
+"type": "youbike",
+"name": "敦化長春路口（中央分隔島）",
+"near": "長春路・敦化北路口",
+"street": "敦化北路",
+"lat": 25.0542,
+"lng": 121.5491,
+"placeId": "ChIJEXn6heirQjQResHUepQzb9k"
+},
+{
+"id": "yb09",
+"type": "youbike",
+"name": "民權東路旁",
+"near": "民權東路",
+"street": "民權東路",
+"lat": 25.06118,
+"lng": 121.55098,
+"placeId": "ChIJ6aLM1e-rQjQRHUWqO_oXYdU"
+},
+{
+"id": "yb10",
+"type": "youbike",
+"name": "民生東路旁",
+"near": "民生東路・敦化北路口",
+"street": "敦化北路",
+"lat": 25.05714,
+"lng": 121.54873,
+"placeId": "ChIJmyc4V--rQjQRWnz0LCpggZY"
+},
+{
+"id": "yb11",
+"type": "youbike",
+"name": "南京東路・敦化北路口附近",
+"near": "南京東路・敦化北路口",
+"street": "南京東路",
+"lat": 25.05226,
+"lng": 121.54926,
+"placeId": "ChIJbbhaEuirQjQR8YNhdKOMMNw"
+},
+{
+"id": "yb12",
+"type": "youbike",
+"name": "敦化北路中央分隔島",
+"near": "民生東路・敦化北路口",
+"street": "敦化北路",
+"lat": 25.05804,
+"lng": 121.54897,
+"placeId": "ChIJBUJXZu-rQjQRmcGeLtSCU8Q"
+},
+{
+"id": "yb13",
+"type": "youbike",
+"name": "捷運松江南京站 8 號出口附近",
+"near": "南京東路・松江路口",
+"street": "松江路",
+"lat": 25.05215,
+"lng": 121.53276,
+"placeId": "ChIJzZFlH2GpQjQROltZ0rp2uuw"
+},
+{
+"id": "yb14",
+"type": "youbike",
+"name": "捷運松江南京站旁",
+"near": "松江路",
+"street": "松江路",
+"lat": 25.05246,
+"lng": 121.5332,
+"placeId": "ChIJdaOx42CpQjQRxgOaXrM9bFY"
+},
+{
+"id": "yb15",
+"type": "youbike",
+"name": "捷運松江南京站 4 號出口",
+"near": "松江路",
+"street": "松江路",
+"lat": 25.0512,
+"lng": 121.53312,
+"placeId": "ChIJb4KSE2GpQjQRGcgEu3rap0g"
+},
+{
+"id": "yb16",
+"type": "youbike",
+"name": "捷運行天宮站 3 號出口（錦州街）",
+"near": "錦州街・松江路口",
+"street": "松江路",
+"lat": 25.05992,
+"lng": 121.5333,
+"placeId": "ChIJa3nFzV6pQjQRj-NuW0LUj_o"
+},
+{
+"id": "yb17",
+"type": "youbike",
+"name": "松江路旁",
+"near": "松江路",
+"street": "松江路",
+"lat": 25.05025,
+"lng": 121.53273,
+"placeId": "ChIJieGGZ2GpQjQRUzYVLexST0w"
+},
+{
+"id": "yb18",
+"type": "youbike",
+"name": "錦州街・松江路口附近",
+"near": "錦州街・松江路口",
+"street": "錦州街",
+"lat": 25.06037,
+"lng": 121.53283,
+"placeId": "ChIJDeI7NVmpQjQR_LFCcwFPEV8"
+},
+{
+"id": "yb19",
+"type": "youbike",
+"name": "捷運行天宮站 1 號出口",
+"near": "民生東路・松江路口",
+"street": "松江路",
+"lat": 25.05867,
+"lng": 121.53305,
+"placeId": "ChIJLcbm616pQjQRaCXIupmUKaw"
+},
+{
+"id": "yb20",
+"type": "youbike",
+"name": "南京伊通街口",
+"near": "南京東路・伊通街口",
+"street": "南京東路",
+"lat": 25.05189,
+"lng": 121.53517,
+"placeId": "ChIJOfGXTGCpQjQRwKiHlLwbSeE"
+},
+{
+"id": "yb21",
+"type": "youbike",
+"name": "南京遼寧街口（南京復興站 2 號出口對面）",
+"near": "南京東路・遼寧街口",
+"street": "遼寧街",
+"lat": 25.05176,
+"lng": 121.54217,
+"placeId": "ChIJ-dvMDd6rQjQRn4oWoKV9EBs"
+},
+{
+"id": "yb22",
+"type": "youbike",
+"name": "慶城街 1 號前",
+"near": "慶城街",
+"street": "慶城街",
+"lat": 25.05278,
+"lng": 121.54478,
+"placeId": "ChIJ3cVAZeerQjQRKJ32xhSYuyY"
+},
+{
+"id": "yb23",
+"type": "youbike",
+"name": "長春路・慶城街口附近",
+"near": "長春路・慶城街口",
+"street": "長春路",
+"lat": 25.05452,
+"lng": 121.54636,
+"placeId": "ChIJZb9HTearQjQRb4YAlqs_gw4"
+},
+{
+"id": "yb24",
+"type": "youbike",
+"name": "捷運南京復興站 8 號出口",
+"near": "南京東路",
+"street": "南京東路",
+"lat": 25.05196,
+"lng": 121.5433,
+"placeId": "ChIJQ4fC-t2rQjQRKtf9yzBQEtI"
+},
+{
+"id": "yb25",
+"type": "youbike",
+"name": "捷運南京復興站 5 號出口（大站）",
+"near": "南京東路",
+"street": "南京東路",
+"lat": 25.05168,
+"lng": 121.54506,
+"placeId": "ChIJBVFOhN2rQjQRpIXuZ32cjGc"
+},
+{
+"id": "bs00",
+"type": "bus",
+"name": "民權建國路口",
+"lat": 25.0623989,
+"lng": 121.5368361,
+"placeId": "ChIJfeoUfFipQjQRcKtLsW44AIc",
+"placeIds": [
+"ChIJfeoUfFipQjQRcKtLsW44AIc",
+"ChIJs8eThOKrQjQRWAzMBOlnJ94",
+"ChIJW0D1fFipQjQRn9FgAFVQRgw"
+],
+"platforms": 3
+},
+{
+"id": "bs01",
+"type": "bus",
+"name": "南京建國路口",
+"lat": 25.0519859,
+"lng": 121.5368472,
+"placeId": "ChIJZyAYLmCpQjQRHe16RCMH3nA",
+"placeIds": [
+"ChIJZyAYLmCpQjQRHe16RCMH3nA",
+"ChIJ1Swfht-rQjQRd5B6ZC2Tk04"
+],
+"platforms": 2
+},
+{
+"id": "bs02",
+"type": "bus",
+"name": "龍江路口（長春路）",
+"lat": 25.0529395,
+"lng": 121.5405289,
+"placeId": "ChIJiRygKN6rQjQR2MeHDd0ND64",
+"placeIds": [
+"ChIJiRygKN6rQjQR2MeHDd0ND64"
+],
+"platforms": 1
+},
+{
+"id": "bs03",
+"type": "bus",
+"name": "南京龍江路口",
+"lat": 25.051929,
+"lng": 121.540853,
+"placeId": "ChIJI_8aON6rQjQRzL6UWt-nm9g",
+"placeIds": [
+"ChIJI_8aON6rQjQRzL6UWt-nm9g"
+],
+"platforms": 1
+},
+{
+"id": "bs04",
+"type": "bus",
+"name": "松江長春路口",
+"lat": 25.055395,
+"lng": 121.5332789,
+"placeId": "ChIJgWdTJF6pQjQRDK93f5MUATo",
+"placeIds": [
+"ChIJgWdTJF6pQjQRDK93f5MUATo"
+],
+"platforms": 1
+},
+{
+"id": "bs05",
+"type": "bus",
+"name": "民權龍江路口",
+"lat": 25.0623581,
+"lng": 121.5408428,
+"placeId": "ChIJD_kkPuOrQjQRzFlCZsOhmMk",
+"placeIds": [
+"ChIJD_kkPuOrQjQRzFlCZsOhmMk",
+"ChIJC3ucF-OrQjQRC7qi5YS-iDM"
+],
+"platforms": 2
+},
+{
+"id": "bs06",
+"type": "bus",
+"name": "龍江路口（錦州街）",
+"lat": 25.06055,
+"lng": 121.540817,
+"placeId": "ChIJHT3ypOOrQjQRhH7t7HqIl3I",
+"placeIds": [
+"ChIJHT3ypOOrQjQRhH7t7HqIl3I"
+],
+"platforms": 1
+},
+{
+"id": "bs07",
+"type": "bus",
+"name": "民生東路口（復興北路）",
+"lat": 25.05829,
+"lng": 121.5444,
+"placeId": "ChIJP5_APOSrQjQRPf_Zxqawbvw",
+"placeIds": [
+"ChIJP5_APOSrQjQRPf_Zxqawbvw"
+],
+"platforms": 1
+},
+{
+"id": "bs08",
+"type": "bus",
+"name": "民生復興路口",
+"lat": 25.0577339,
+"lng": 121.5455484,
+"placeId": "ChIJSwLMLeSrQjQRDrytZzW6sbU",
+"placeIds": [
+"ChIJSwLMLeSrQjQRDrytZzW6sbU",
+"ChIJ_W1i1OWrQjQRXiR8bEa81kA"
+],
+"platforms": 2
+},
+{
+"id": "bs09",
+"type": "bus",
+"name": "民生敦化路口",
+"lat": 25.0577993,
+"lng": 121.548016,
+"placeId": "ChIJJQOqw-WrQjQR7EZzUp7yCBQ",
+"placeIds": [
+"ChIJJQOqw-WrQjQR7EZzUp7yCBQ",
+"ChIJQ4HL8OWrQjQRM2MsmRoZW8Q",
+"ChIJy-ulZ--rQjQRiKH-RpsDCBY"
+],
+"platforms": 3
+},
+{
+"id": "bs10",
+"type": "bus",
+"name": "民權東路口（敦化北路）",
+"lat": 25.06146,
+"lng": 121.5519703,
+"placeId": "ChIJc-kE2vGrQjQR_Mlrd10O5x8",
+"placeIds": [
+"ChIJc-kE2vGrQjQR_Mlrd10O5x8"
+],
+"platforms": 1
+},
+{
+"id": "bs11",
+"type": "bus",
+"name": "民權復興路口",
+"lat": 25.0622229,
+"lng": 121.5441292,
+"placeId": "ChIJca9-xeSrQjQRSe_ct2fY2rg",
+"placeIds": [
+"ChIJca9-xeSrQjQRSe_ct2fY2rg",
+"ChIJO65OuOSrQjQRsSRVdFOcexw",
+"ChIJ0b2_ueSrQjQRBC1naKSTzEs"
+],
+"platforms": 3
+},
+{
+"id": "bs12",
+"type": "bus",
+"name": "捷運南京復興站",
+"lat": 25.0515585,
+"lng": 121.5442174,
+"placeId": "ChIJs7klk92rQjQRyo3rA_l7ivI",
+"placeIds": [
+"ChIJs7klk92rQjQRyo3rA_l7ivI"
+],
+"platforms": 1
+},
+{
+"id": "bs13",
+"type": "bus",
+"name": "捷運行天宮站（松江路・錦州街側）",
+"lat": 25.0606258,
+"lng": 121.5331359,
+"placeId": "ChIJTfd2M1mpQjQRJTw9SH-6KdY",
+"placeIds": [
+"ChIJTfd2M1mpQjQRJTw9SH-6KdY"
+],
+"platforms": 1
+},
+{
+"id": "bs14",
+"type": "bus",
+"name": "捷運行天宮站（松江路・民生東路側）",
+"lat": 25.0576688,
+"lng": 121.5331462,
+"placeId": "ChIJp2g_9l6pQjQRNF4hDAIQLwM",
+"placeIds": [
+"ChIJp2g_9l6pQjQRNF4hDAIQLwM"
+],
+"platforms": 1
+},
+{
+"id": "bs15",
+"type": "bus",
+"name": "松江新村",
+"lat": 25.0612475,
+"lng": 121.5333191,
+"placeId": "ChIJx37BPFmpQjQRpY-hJ8M7LyI",
+"placeIds": [
+"ChIJx37BPFmpQjQRpY-hJ8M7LyI"
+],
+"platforms": 1
+},
+{
+"id": "bs16",
+"type": "bus",
+"name": "民權松江路口",
+"lat": 25.0623365,
+"lng": 121.533423,
+"placeId": "ChIJc_cqEFmpQjQRrtnqQuvwSr0",
+"placeIds": [
+"ChIJc_cqEFmpQjQRrtnqQuvwSr0",
+"ChIJ11IUBlmpQjQRK3aGWO_Tbek"
+],
+"platforms": 2
+},
+{
+"id": "bs17",
+"type": "bus",
+"name": "建國錦州路口",
+"lat": 25.060787,
+"lng": 121.536697,
+"placeId": "ChIJ25_8oVipQjQRR2hNS0nmX28",
+"placeIds": [
+"ChIJ25_8oVipQjQRR2hNS0nmX28"
+],
+"platforms": 1
+},
+{
+"id": "bs18",
+"type": "bus",
+"name": "南京敦化路口",
+"lat": 25.052316,
+"lng": 121.5492824,
+"placeId": "ChIJl-f7EuirQjQRM_6vkbXZ7aI",
+"placeIds": [
+"ChIJl-f7EuirQjQRM_6vkbXZ7aI"
+],
+"platforms": 1
+},
+{
+"id": "bs19",
+"type": "bus",
+"name": "長春敦化路口",
+"lat": 25.0548782,
+"lng": 121.5488848,
+"placeId": "ChIJC3oRm-irQjQR_44pJq8-bSE",
+"placeIds": [
+"ChIJC3oRm-irQjQR_44pJq8-bSE"
+],
+"platforms": 1
+},
+{
+"id": "bs20",
+"type": "bus",
+"name": "合江街口（民生東路）",
+"lat": 25.0578767,
+"lng": 121.5382766,
+"placeId": "ChIJK2IswOGrQjQR3l3DRTi65S4",
+"placeIds": [
+"ChIJK2IswOGrQjQR3l3DRTi65S4",
+"ChIJf9N56-GrQjQRiQ7ZCvgw-7E"
+],
+"platforms": 2
+}
+]
+}
