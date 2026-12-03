@@ -1518,7 +1518,7 @@ function fitTo(r){
   map.fitBounds(bb,{padding:[40,40],maxZoom:17});
 }
 function setStreet(st){state.street=st;closeDetail();render({fit:true});if(isMobile()&&st)setView('map');}
-function resetAll(){state.zone='';state.maxWalk=0;state.cuisine='';state.q='';state.cats.clear();state.street='';state.open=false;state.mine=false;$('q').value='';$('qclear').style.display='none';render({fit:true});}
+function resetAll(){qSnap=null;state.zone='';state.maxWalk=0;state.cuisine='';state.q='';state.cats.clear();state.street='';state.open=false;state.mine=false;$('q').value='';$('qclear').style.display='none';render({fit:true});}
 
 // ---------- 地圖 ----------
 function shownCat0(s){if(state.cats.size){for(var i=0;i<s.categories.length;i++)if(state.cats.has(s.categories[i]))return CATMAP[s.categories[i]];}return primary(s);}
@@ -2144,6 +2144,12 @@ function renderQZone(){
   if(oth.length)h+='<div class="qf"><span>另外套用中：'+esc(oth.join('・'))+'</span><button type="button" data-qclr="1">清除這些條件</button></div>';
   box.innerHTML=h;
 }
+var qSnap=null;
+function qFreeStart(){qSnap={zone:state.zone,street:state.street,cats:new Set(state.cats),cuisine:state.cuisine,open:state.open,maxWalk:state.maxWalk,mine:state.mine,unvisited:state.unvisited};
+  var had=state.zone||state.street||state.cats.size||state.cuisine||state.open||state.maxWalk||state.mine||state.unvisited;
+  state.zone='';state.street='';state.cats.clear();state.cuisine='';state.open=false;state.maxWalk=0;state.mine=false;state.unvisited=false;
+  if(had)toast('搜尋時先不套用篩選，全部店家一起找');}
+function qFreeEnd(){if(!qSnap)return;var o=qSnap;qSnap=null;state.zone=o.zone;state.street=o.street;state.cats=o.cats;state.cuisine=o.cuisine;state.open=o.open;state.maxWalk=o.maxWalk;state.mine=o.mine;state.unvisited=o.unvisited;}
 function openQZone(){if(!state.q)return;$('qzone').classList.add('show');renderQZone();}
 function closeQZone(){$('qzone').classList.remove('show');}
 var ZONES=[
@@ -2539,7 +2545,7 @@ function bind(){
   $('mine').onclick=function(){state.mine=!state.mine;render({fit:true});};
   $('sort').onchange=function(e){state.sort=e.target.value;render();};
   var q=$('q'),qc=$('qclear'),t;
-  q.addEventListener('input',function(){clearTimeout(t);qc.style.display=q.value?'block':'none';t=setTimeout(function(){var nq=q.value.trim();if(nq&&!state.q){state.zone='';state.street='';}state.q=nq;if(nq)$('qzone').classList.add('show');render({fit:true});if(isMobile()&&state.q)setView('list');},180);});
+  q.addEventListener('input',function(){clearTimeout(t);qc.style.display=q.value?'block':'none';t=setTimeout(function(){var nq=q.value.trim();if(nq&&!state.q)qFreeStart();else if(!nq&&state.q)qFreeEnd();state.q=nq;if(nq)$('qzone').classList.add('show');render({fit:true});if(isMobile()&&state.q)setView('list');},180);});
   q.addEventListener('focus',openQZone);q.addEventListener('click',openQZone);
   q.addEventListener('keydown',function(e){var box=$('qzone');if(!box.classList.contains('show'))return;var bs=[].slice.call(box.querySelectorAll('button[data-qz]:not([disabled])'));if(!bs.length)return;var i=bs.indexOf(box.querySelector('button.kb'));
     if(e.key==='ArrowDown'||e.key==='ArrowUp'){e.preventDefault();if(i>=0)bs[i].classList.remove('kb');i=e.key==='ArrowDown'?(i+1)%bs.length:(i<=0?bs.length-1:i-1);bs[i].classList.add('kb');}
@@ -2550,7 +2556,7 @@ function bind(){
   $('qzone').addEventListener('click',function(e){var c=e.target.closest('[data-qclr]');if(c){state.cats.clear();state.cuisine='';state.open=false;state.maxWalk=0;state.mine=false;state.unvisited=false;render({fit:true});return;}
     var b=e.target.closest('[data-qz]');if(!b||b.disabled)return;state.zone=b.dataset.qz;state.street='';closeQZone();render({fit:true});var n=filtered().length;toast('在「'+qzName(state.zone)+'」找到 '+n+' 家「'+state.q+'」');});
   document.addEventListener('click',function(e){if(!e.target.closest('.search'))closeQZone();});
-  qc.onclick=function(){q.value='';qc.style.display='none';state.q='';closeQZone();render({fit:true});};
+  qc.onclick=function(){q.value='';qc.style.display='none';if(state.q)qFreeEnd();state.q='';closeQZone();render({fit:true});};
   $('list').addEventListener('click',function(e){var c=e.target.closest('.card');if(c)select(c.dataset.id);});
   $('home').onclick=function(){map.flyTo([CENTER.lat,CENTER.lng],17,{duration:.5});};
   $('fit').onclick=function(){fitTo(filtered());};
