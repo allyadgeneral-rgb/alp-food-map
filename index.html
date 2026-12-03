@@ -698,23 +698,24 @@ header{grid-column:1/-1;display:flex;align-items:center;gap:16px;padding:12px 22
 .search input::-webkit-search-cancel-button{-webkit-appearance:none;appearance:none;display:none}
 .search .ico{position:absolute;left:12px;top:50%;transform:translateY(-50%);opacity:.5;font-size:14px}
 .search .clear{position:absolute;right:4px;top:50%;transform:translateY(-50%);border:0;background:none;font-size:16px;color:var(--muted);display:none;padding:4px 8px}
-.qzone{position:absolute;left:0;right:0;top:calc(100% + 6px);background:#fff;border:1px solid #000;border-radius:var(--r);box-shadow:0 8px 24px rgba(0,0,0,.14);z-index:1200;display:none;overflow:hidden;font-size:14px}
+.qzone{position:absolute;left:0;top:calc(100% + 6px);width:max(100%,360px);max-width:calc(100vw - 24px);background:#fff;border:1px solid #000;border-radius:var(--r);box-shadow:0 8px 24px rgba(0,0,0,.14);z-index:1200;display:none;font-size:14px}
 .qzone.show{display:block}
-.qzone .qh{padding:9px 14px 7px;font-size:12.5px;color:var(--muted);border-bottom:1px solid var(--line)}
+.qzone .qh{padding:10px 14px 8px;font-size:12.5px;color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .qzone .qh b{color:#000}
-.qzone button{display:flex;align-items:center;gap:10px;width:100%;border:0;background:#fff;padding:10px 14px;text-align:left;cursor:pointer;font:inherit;color:#000}
-.qzone button+button{border-top:1px solid #f0f0f0}
-.qzone button:hover,.qzone button.kb{background:#f5f5f5}
-.qzone button.on{background:var(--yellow,#FAF054)}
-.qzone button .e{width:22px;text-align:center;flex:none}
-.qzone button .t{flex:1;min-width:0}
-.qzone button .t small{display:block;font-size:11.5px;color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.qzone button .n{flex:none;font-weight:700;font-size:13px}
-.qzone button .ck{flex:none;width:16px;font-weight:700}
-.qzone button[disabled]{color:#aaa;cursor:default;background:#fff}
-.qzone button[disabled] .n{color:#bbb;font-weight:400}
+.qzone .qg{display:grid;grid-template-columns:1fr 1fr;gap:6px;padding:0 10px 10px}
+.qzone .qg button{display:flex;align-items:center;gap:8px;min-width:0;border:1px solid var(--line);border-radius:var(--r);background:#fff;padding:9px 10px;text-align:left;cursor:pointer;font:inherit;color:#000;white-space:nowrap}
+.qzone .qg button.all{grid-column:1/-1;padding:10px 12px}
+.qzone .qg button:not(.all):last-child:nth-child(even){grid-column:1/-1}
+.qzone .qg button:hover,.qzone .qg button.kb{border-color:#000}
+.qzone .qg button.on{background:var(--yellow);border-color:#000;font-weight:700}
+.qzone .qg .e{flex:none;font-size:15px}
+.qzone .qg .t{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis}
+.qzone .qg .n{flex:none;font-size:12.5px;font-weight:700;background:#F2F2F2;border-radius:10px;padding:1px 8px}
+.qzone .qg button.on .n{background:#fff}
+.qzone .qg button[disabled]{color:#B0B0B0;cursor:default;border-style:dashed}
+.qzone .qg button[disabled] .n{color:#B0B0B0;font-weight:400;background:none}
 .qzone .qf{padding:8px 14px;border-top:1px solid var(--line);background:#fafafa;font-size:12.5px;color:#444;display:flex;align-items:center;gap:8px;justify-content:space-between}
-.qzone .qf button{width:auto;padding:5px 10px;border:1px solid #000;border-radius:var(--r);background:#fff;font-size:12.5px}
+.qzone .qf button{flex:none;padding:5px 10px;border:1px solid #000;border-radius:var(--r);background:#fff;font-size:12.5px;cursor:pointer}
 .search .qzt{position:absolute;right:30px;top:50%;transform:translateY(-50%);font-size:11.5px;background:var(--yellow,#FAF054);border:0;border-radius:2px;padding:2px 7px;cursor:pointer;display:none;max-width:120px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .search.has-z input{padding-right:150px}
 .search.has-z .qzt{display:block}
@@ -2136,9 +2137,10 @@ function renderQZone(){
   if(!state.q){box.classList.remove('show');return;}
   if(!box.classList.contains('show'))return;
   var p=qzPool(),oth=qzOther().filter(function(x){return x.indexOf('街道：')<0;});
-  var row=function(z,emo,name,hint,n){var on=!state.street&&state.zone===z;return '<button type="button" role="option" data-qz="'+z+'" class="'+(on?'on':'')+'"'+(n||on||!z?'':' disabled')+'><span class="ck">'+(on?'✓':'')+'</span><span class="e">'+emo+'</span><span class="t">'+esc(name)+(hint?'<small>'+esc(hint)+'</small>':'')+'</span><span class="n">'+n+' 家</span></button>';};
-  var h='<div class="qh">要在哪個區域搜尋「<b>'+esc(state.q)+'</b>」？</div>'+row('','🗺️','全區域','所有區域一起搜尋',p.length);
+  var row=function(z,emo,name,hint,n){var on=!state.street&&state.zone===z;return '<button type="button" role="option" data-qz="'+z+'" title="'+esc(hint)+'" class="'+(z?'':'all ')+(on?'on':'')+'"'+(n||on||!z?'':' disabled')+'><span class="e">'+(on?'✓':emo)+'</span><span class="t">'+esc(name)+'</span><span class="n">'+n+' 家</span></button>';};
+  var h='<div class="qh">搜尋「<b>'+esc(state.q)+'</b>」要找哪一區？</div><div class="qg">'+row('','🗺️','全區域（不限區域）','所有區域一起搜尋',p.length);
   ZOPTS.forEach(function(o){h+=row(o.id,o.emo,o.short,o.hint,p.filter(function(s){return zoneOK(s,o.id);}).length);});
+  h+='</div>';
   if(oth.length)h+='<div class="qf"><span>另外套用中：'+esc(oth.join('・'))+'</span><button type="button" data-qclr="1">清除這些條件</button></div>';
   box.innerHTML=h;
 }
