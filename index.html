@@ -695,8 +695,29 @@ header{grid-column:1/-1;display:flex;align-items:center;gap:16px;padding:12px 22
 .search{flex:1;max-width:420px;margin-left:auto;position:relative}
 .search input{width:100%;padding:9px 34px 9px 36px;border-radius:var(--r);border:1px solid var(--line);background:#fff;outline:none;font-size:14.5px}
 .search input:focus{border-color:#000}
+.search input::-webkit-search-cancel-button{-webkit-appearance:none;appearance:none;display:none}
 .search .ico{position:absolute;left:12px;top:50%;transform:translateY(-50%);opacity:.5;font-size:14px}
 .search .clear{position:absolute;right:4px;top:50%;transform:translateY(-50%);border:0;background:none;font-size:16px;color:var(--muted);display:none;padding:4px 8px}
+.qzone{position:absolute;left:0;right:0;top:calc(100% + 6px);background:#fff;border:1px solid #000;border-radius:var(--r);box-shadow:0 8px 24px rgba(0,0,0,.14);z-index:1200;display:none;overflow:hidden;font-size:14px}
+.qzone.show{display:block}
+.qzone .qh{padding:9px 14px 7px;font-size:12.5px;color:var(--muted);border-bottom:1px solid var(--line)}
+.qzone .qh b{color:#000}
+.qzone button{display:flex;align-items:center;gap:10px;width:100%;border:0;background:#fff;padding:10px 14px;text-align:left;cursor:pointer;font:inherit;color:#000}
+.qzone button+button{border-top:1px solid #f0f0f0}
+.qzone button:hover,.qzone button.kb{background:#f5f5f5}
+.qzone button.on{background:var(--yellow,#FAF054)}
+.qzone button .e{width:22px;text-align:center;flex:none}
+.qzone button .t{flex:1;min-width:0}
+.qzone button .t small{display:block;font-size:11.5px;color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.qzone button .n{flex:none;font-weight:700;font-size:13px}
+.qzone button .ck{flex:none;width:16px;font-weight:700}
+.qzone button[disabled]{color:#aaa;cursor:default;background:#fff}
+.qzone button[disabled] .n{color:#bbb;font-weight:400}
+.qzone .qf{padding:8px 14px;border-top:1px solid var(--line);background:#fafafa;font-size:12.5px;color:#444;display:flex;align-items:center;gap:8px;justify-content:space-between}
+.qzone .qf button{width:auto;padding:5px 10px;border:1px solid #000;border-radius:var(--r);background:#fff;font-size:12.5px}
+.search .qzt{position:absolute;right:30px;top:50%;transform:translateY(-50%);font-size:11.5px;background:var(--yellow,#FAF054);border:0;border-radius:2px;padding:2px 7px;cursor:pointer;display:none;max-width:120px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.search.has-z input{padding-right:150px}
+.search.has-z .qzt{display:block}
 .hbtn .t{margin-left:4px}
 .hbtn{border:1px solid #000;border-radius:var(--r);padding:8px 13px;font-weight:700;font-size:14px;white-space:nowrap;display:inline-flex;gap:6px;align-items:center;background:#fff;color:#000}
 .hbtn:hover{background:var(--card)}
@@ -1043,7 +1064,9 @@ body.searching .side>.about,body.searching .side>.copyright{order:6}
     <div class="search">
       <span class="ico">🔍</span>
       <input id="q" type="search" placeholder="搜尋店名、道路或類型，例如：牛肉麵、咖啡" autocomplete="off" aria-label="搜尋店家">
+      <button class="qzt" id="qzt" type="button" aria-label="選擇搜尋區域"></button>
       <button class="clear" id="qclear" aria-label="清除搜尋">✕</button>
+      <div class="qzone" id="qzone" role="listbox" aria-label="選擇搜尋區域"></div>
     </div>
     <button class="hbtn" id="pendBtn" hidden data-tip="待新增：同事貼來的店家網址" aria-label="待新增店家">📥<span class="t">待新增</span><span class="pbadge" id="pendCnt" hidden>0</span></button>
     <button class="hbtn" id="addBtn" hidden data-tip="新增店家：把地圖上沒有的店加進來" aria-label="新增店家">＋<span class="t">新增店家</span></button>
@@ -1476,9 +1499,11 @@ function render(opt){
   var r=filtered(),ids={};r.forEach(function(s){ids[s.id]=1;});
   $('count').textContent=r.length;$('sideCnt').textContent=r.length;$('edgeCnt').textContent=r.length;
   var now=taipeiNow();$('nowtxt').textContent='（台北 週'+WD[now.day]+' '+String(Math.floor(now.min/60)).padStart(2,'0')+':'+String(now.min%60).padStart(2,'0')+'）';
-  renderStreets();renderZoneChips();renderCats();renderWalk();renderStHead(r);
+  renderStreets();renderZoneChips();renderCats();renderWalk();renderStHead(r);renderQZone();
   $('openNow').classList.toggle('on',state.open);$('unvisited').classList.toggle('on',!!state.unvisited);$('mine').classList.toggle('on',state.mine);
-  $('list').innerHTML=r.length?r.map(cardHTML).join(''):'<div class="empty"><div class="big">🥢</div><p>找不到符合條件的店家</p><button class="chip" id="resetAll">重設篩選</button></div>';
+  var qAll=(!r.length&&state.q&&(state.zone||state.street))?qzPool().length:0;
+  $('list').innerHTML=r.length?r.map(cardHTML).join(''):'<div class="empty"><div class="big">🥢</div><p>'+(qAll?'「'+esc(state.street||qzName(state.zone))+'」沒有符合的店家，但<b>全區域有 '+qAll+' 家</b>':'找不到符合條件的店家')+'</p>'+(qAll?'<button class="chip on" id="qAllBtn">改搜全區域</button> ':'')+'<button class="chip" id="resetAll">重設篩選</button></div>';
+  var qa=$('qAllBtn');if(qa)qa.onclick=function(){state.zone='';state.street='';render({fit:true});};
   var rb=$('resetAll');if(rb)rb.onclick=resetAll;
   all.forEach(function(s){var m=markers[s.id];if(!m)return;var show=!!ids[s.id];var key=(isConv(s)?'cv':'')+shownCat(s).emoji+(state.sel===s.id?'1':'0')+(VISITS[s.id]?'v':'')+(rainDim(s)?'d':'');if(m._k!==key){m._k=key;m.setIcon(iconFor(s,state.sel===s.id));}if(show&&!map.hasLayer(m))m.addTo(map);else if(!show&&map.hasLayer(m))map.removeLayer(m);});
   drawHL();
@@ -2101,6 +2126,24 @@ function renderZoneChips(){
   var keep=state.zone;state.zone='';var p=all.filter(function(s){return matchesBase(s)&&matchCat(s)&&(!state.street||s.street===state.street);});state.zone=keep;
   el.innerHTML='<button class="chip'+(state.zone?'':' on')+'" data-z="">全部 <small>'+p.length+'</small></button>'+ZOPTS.map(function(o){var n=p.filter(function(s){return zoneOK(s,o.id);}).length;return '<button class="chip'+(state.zone===o.id?' on':'')+'" data-z="'+o.id+'" title="'+esc(o.hint)+'">'+o.emo+' '+esc(o.short)+' <small>'+n+'</small></button>';}).join('');
 }
+function qzOther(){var o=[];if(state.street)o.push('街道：'+state.street);if(state.cuisine)o.push(cuiLabel(state.cuisine));else if(state.cats.size)o.push(Array.from(state.cats).join('、'));if(state.open)o.push('營業中');if(state.maxWalk)o.push('走路 '+state.maxWalk+' 分內');if(state.mine)o.push('我新增的');if(state.unvisited)o.push('沒去過');return o;}
+function qzName(z){if(!z)return '全區域';var o=ZOPTS.filter(function(x){return x.id===z;})[0];return o?o.short:'全區域';}
+function qzPool(){var kz=state.zone,ks=state.street;state.zone='';state.street='';var p=all.filter(function(s){return matchesBase(s)&&matchCat(s);});state.zone=kz;state.street=ks;return p;}
+function renderQZone(){
+  var box=$('qzone'),wrap=box.parentNode,tag=$('qzt');
+  wrap.classList.toggle('has-z',!!(state.q&&(state.zone||state.street)));
+  tag.textContent='📍 '+(state.street?state.street:qzName(state.zone))+' ▾';
+  if(!state.q){box.classList.remove('show');return;}
+  if(!box.classList.contains('show'))return;
+  var p=qzPool(),oth=qzOther().filter(function(x){return x.indexOf('街道：')<0;});
+  var row=function(z,emo,name,hint,n){var on=!state.street&&state.zone===z;return '<button type="button" role="option" data-qz="'+z+'" class="'+(on?'on':'')+'"'+(n||on||!z?'':' disabled')+'><span class="ck">'+(on?'✓':'')+'</span><span class="e">'+emo+'</span><span class="t">'+esc(name)+(hint?'<small>'+esc(hint)+'</small>':'')+'</span><span class="n">'+n+' 家</span></button>';};
+  var h='<div class="qh">要在哪個區域搜尋「<b>'+esc(state.q)+'</b>」？</div>'+row('','🗺️','全區域','所有區域一起搜尋',p.length);
+  ZOPTS.forEach(function(o){h+=row(o.id,o.emo,o.short,o.hint,p.filter(function(s){return zoneOK(s,o.id);}).length);});
+  if(oth.length)h+='<div class="qf"><span>另外套用中：'+esc(oth.join('・'))+'</span><button type="button" data-qclr="1">清除這些條件</button></div>';
+  box.innerHTML=h;
+}
+function openQZone(){if(!state.q)return;$('qzone').classList.add('show');renderQZone();}
+function closeQZone(){$('qzone').classList.remove('show');}
 var ZONES=[
  {id:'A',name:'行天宮站區',sub:'松江路・伊通街北段・錦州街西段'},
  {id:'B',name:'松江南京站區',sub:'四平街・伊通街・長春路西段'},
@@ -2494,8 +2537,18 @@ function bind(){
   $('mine').onclick=function(){state.mine=!state.mine;render({fit:true});};
   $('sort').onchange=function(e){state.sort=e.target.value;render();};
   var q=$('q'),qc=$('qclear'),t;
-  q.addEventListener('input',function(){clearTimeout(t);qc.style.display=q.value?'block':'none';t=setTimeout(function(){state.q=q.value.trim();render({fit:true});if(isMobile()&&state.q)setView('list');},180);});
-  qc.onclick=function(){q.value='';qc.style.display='none';state.q='';render({fit:true});};
+  q.addEventListener('input',function(){clearTimeout(t);qc.style.display=q.value?'block':'none';t=setTimeout(function(){var nq=q.value.trim();if(nq&&!state.q){state.zone='';state.street='';}state.q=nq;if(nq)$('qzone').classList.add('show');render({fit:true});if(isMobile()&&state.q)setView('list');},180);});
+  q.addEventListener('focus',openQZone);q.addEventListener('click',openQZone);
+  q.addEventListener('keydown',function(e){var box=$('qzone');if(!box.classList.contains('show'))return;var bs=[].slice.call(box.querySelectorAll('button[data-qz]:not([disabled])'));if(!bs.length)return;var i=bs.indexOf(box.querySelector('button.kb'));
+    if(e.key==='ArrowDown'||e.key==='ArrowUp'){e.preventDefault();if(i>=0)bs[i].classList.remove('kb');i=e.key==='ArrowDown'?(i+1)%bs.length:(i<=0?bs.length-1:i-1);bs[i].classList.add('kb');}
+    else if(e.key==='Enter'){e.preventDefault();if(i>=0)bs[i].click();else closeQZone();q.blur();}
+    else if(e.key==='Escape'){e.preventDefault();e.stopPropagation();closeQZone();}});
+  $('qzt').onclick=function(e){e.stopPropagation();var b=$('qzone');if(b.classList.contains('show'))closeQZone();else openQZone();};
+  $('qzone').addEventListener('mousedown',function(e){e.preventDefault();});
+  $('qzone').addEventListener('click',function(e){var c=e.target.closest('[data-qclr]');if(c){state.cats.clear();state.cuisine='';state.open=false;state.maxWalk=0;state.mine=false;state.unvisited=false;render({fit:true});return;}
+    var b=e.target.closest('[data-qz]');if(!b||b.disabled)return;state.zone=b.dataset.qz;state.street='';closeQZone();render({fit:true});var n=filtered().length;toast('在「'+qzName(state.zone)+'」找到 '+n+' 家「'+state.q+'」');});
+  document.addEventListener('click',function(e){if(!e.target.closest('.search'))closeQZone();});
+  qc.onclick=function(){q.value='';qc.style.display='none';state.q='';closeQZone();render({fit:true});};
   $('list').addEventListener('click',function(e){var c=e.target.closest('.card');if(c)select(c.dataset.id);});
   $('home').onclick=function(){map.flyTo([CENTER.lat,CENTER.lng],17,{duration:.5});};
   $('fit').onclick=function(){fitTo(filtered());};
