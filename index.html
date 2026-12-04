@@ -866,6 +866,15 @@ body.searching .side>.about,body.searching .side>.copyright{order:6}
 .htabs{display:flex;border-bottom:1px solid var(--line);padding:0 12px;gap:2px;overflow-x:auto}.htabs button{border:0;background:none;padding:11px 10px;font:inherit;font-size:14px;cursor:pointer;border-bottom:3px solid transparent;white-space:nowrap}.htabs button.on{border-bottom-color:#000;font-weight:700}
 .hhead{display:flex;justify-content:space-between;align-items:center;gap:10px;margin:14px 0 4px}.hhead p{margin:0;font-size:13.5px;color:var(--muted)}.hhead .btn{flex:none}.hempty{color:var(--muted);text-align:center;margin:28px 0}
 .hcard{border:1px solid var(--line);border-radius:var(--r);padding:12px 14px;margin:12px 0}.hcard.dim{opacity:.55}.hcard h4{margin:0 0 4px;font-size:16px}.hcard .m{font-size:12.5px;color:var(--muted)}.hcard .acts{display:flex;gap:8px;margin-top:10px;flex-wrap:wrap}.hcard .acts:empty{display:none}
+.nkrow{display:grid;grid-template-columns:110px 1fr;gap:10px}.nkrow label small{font-weight:400;color:var(--muted);margin-left:2px}
+.kpick{display:flex;gap:6px;flex-wrap:wrap}.kpick button{border:1px solid var(--line);background:#fff;padding:7px 12px;border-radius:var(--r);font:inherit;font-size:14px;cursor:pointer}.kpick button.on{background:var(--yellow);border-color:#000;font-weight:700}
+.ktag{display:inline-block;font-size:12px;font-weight:400;background:#F2F2F2;padding:1px 7px;border-radius:2px;vertical-align:2px;margin-right:2px}.tbd{color:var(--muted)}
+.vwho{grid-column:1/-1;display:flex;flex-wrap:wrap;gap:4px;font-size:12px;color:#444}.vw{background:#F5F5F5;border-radius:10px;padding:1px 8px;display:inline-flex;align-items:center}.vw.fresh{background:#FFF6C2}.vw .nw{font-size:10.5px;background:#000;color:#fff;border-radius:2px;padding:0 4px;margin-left:4px;font-weight:400}#gTime{width:100%;min-height:40px;box-sizing:border-box}.vw.void{text-decoration:line-through;color:#999}.vw button{border:0;background:none;cursor:pointer;color:#B00020;padding:0 0 0 5px;font-size:12px;line-height:1}
+.shield{font-size:12px;color:var(--muted);margin-top:10px;line-height:1.5}
+.hdate{font-weight:700;font-size:13px;margin:18px 0 2px;padding-bottom:5px;border-bottom:1px solid var(--line)}
+.hbar{display:flex;gap:8px;align-items:center;justify-content:space-between;margin:14px 0 0}.hbar select{flex:1;max-width:220px;min-height:36px}
+.hfilt{display:flex;gap:6px;flex-wrap:wrap;margin:10px 0 6px}.hsum{background:#F7F7F7;padding:10px 12px;font-size:13px;margin:8px 0 4px;border-radius:2px;line-height:1.6}
+.hrow{display:grid;grid-template-columns:26px minmax(0,1fr) auto;gap:8px;align-items:center;padding:9px 0;border-bottom:1px solid #F0F0F0;font-size:14px}.hrow.dim{opacity:.55}.hrow small{display:block;color:var(--muted);font-size:12px;margin-top:2px}.hrow .hk{font-size:17px;text-align:center}.hrow .ktag{margin-left:6px}.hnote{font-size:12px;color:var(--cap);text-align:center;margin:16px 0 4px}
 .pres{background:#FAF054;padding:8px 10px;border-radius:var(--r);margin:8px 0;font-size:14.5px}
 .vopt{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:4px 10px;align-items:center;margin:10px 0 0;font-size:14px}.vopt .vbar{grid-column:1/-1;height:6px;background:#F2F2F2;border-radius:3px;overflow:hidden}.vopt .vbar i{display:block;height:100%;background:#000}.vopt.win .vname{background:#FAF054;font-weight:700;padding:0 4px}
 .rk{display:grid;grid-template-columns:34px minmax(0,1fr) auto;gap:8px;align-items:center;padding:10px 0;border-bottom:1px solid var(--line);font-size:14px}.rk[role=button]{cursor:pointer}.rk .n{font-family:Outfit;font-weight:700;font-size:18px;text-align:center}.rk small{color:var(--muted)}
@@ -1220,22 +1229,27 @@ body.searching .side>.about,body.searching .side>.copyright{order:6}
 <div class="modal" id="pendBox" role="dialog" aria-modal="true" aria-labelledby="pdtitle"><div class="sheet"><header><h2 id="pdtitle">📥 待新增店家</h2><button id="pdclose" aria-label="關閉">✕</button></header><div class="body" id="pendBody"></div><footer><span class="hint" id="pendHint" style="grid-column:1/-1;margin:0">把這些網址交給 Claude：在對話裡說「處理待新增店家」，查好資料後會加到地圖並清空清單。</span></footer></div></div>
 <datalist id="storeList"></datalist>
 <div class="modal" id="hubBox" role="dialog" aria-modal="true" aria-labelledby="htitle"><div class="sheet"><header><h2 id="htitle">👥 一起吃</h2><button class="hnick" id="hubNick" hidden></button><button id="hclose" aria-label="關閉">✕</button></header>
-  <div class="htabs" id="hubTabs" role="tablist"><button role="tab" data-tab="grp">🙋 揪團</button><button role="tab" data-tab="poll">🗳️ 投票</button><button role="tab" data-tab="top">👍 推薦榜</button><button role="tab" data-tab="rank">🏆 探索排行</button></div>
+  <div class="htabs" id="hubTabs" role="tablist"><button role="tab" data-tab="grp">🙋 揪團</button><button role="tab" data-tab="poll">🗳️ 投票</button><button role="tab" data-tab="hist">📜 紀錄</button><button role="tab" data-tab="top">👍 推薦榜</button><button role="tab" data-tab="rank">🏆 探索排行</button></div>
   <div class="body" id="hubBody"></div></div></div>
 <div class="modal" id="grpBox" role="dialog" aria-modal="true" aria-labelledby="gtitle"><div class="sheet wsheet"><header><h2 id="gtitle">🙋 發起揪團</h2><button id="gclose" aria-label="關閉">✕</button></header><div class="body">
-  <div class="f"><label class="l" for="gStore">去哪家？</label><input type="text" id="gStore" list="storeList" maxlength="80" placeholder="輸入店名，從清單選"></div>
-  <div class="f two"><div><label class="l" for="gTime">幾點出發？</label><input type="time" id="gTime"></div><div><label class="l" for="gMax">最多幾人（含你）</label><select id="gMax"><option>2</option><option>3</option><option selected>4</option><option>5</option><option>6</option><option>8</option><option>10</option></select></div></div>
+  <div class="f"><label class="l">揪什麼？</label><div class="kpick" id="gKind"><button type="button" data-k="lunch">🍱 午餐</button><button type="button" data-k="tea">🧋 下午茶</button><button type="button" data-k="dinner">🌙 晚餐</button><button type="button" data-k="food">🍜 美食</button></div></div>
+  <div class="f"><label class="l" for="gStore">去哪家？</label><input type="text" id="gStore" list="storeList" maxlength="80" placeholder="輸入店名從清單選；還沒決定可以留空"></div>
+  <div class="f two"><div><label class="l" for="gDate">哪一天？</label><select id="gDate"></select></div><div><label class="l" for="gTime">幾點出發？</label><input type="time" id="gTime"></div></div>
+  <div class="f two"><div><label class="l" for="gMax">最多幾人（含你）</label><select id="gMax"><option>2</option><option>3</option><option selected>4</option><option>5</option><option>6</option><option>8</option><option>10</option><option>15</option><option>20</option></select></div><div></div></div>
   <div class="f"><label class="l" for="gNote">想說的話（選填）</label><input type="text" id="gNote" maxlength="60" placeholder="例如：一樓大廳集合"></div>
-  <div class="hint">今天的揪團所有同事都看得到，過了出發時間會自動標示「已出發」。</div>
+  <div class="hint">可以揪今天，也可以約兩週內的日子。所有同事都看得到，過了出發時間會移到「📜 紀錄」，保留一個月。</div>
 </div><footer><span class="err" id="gerr"></span><button class="btn" id="gcancel">取消</button><button class="btn primary" id="gsave" style="grid-column:auto">發起</button></footer></div></div>
 <div class="modal" id="pollBox" role="dialog" aria-modal="true" aria-labelledby="potitle"><div class="sheet wsheet"><header><h2 id="potitle">🗳️ 發起投票</h2><button id="poclose" aria-label="關閉">✕</button></header><div class="body">
+  <div class="f"><label class="l">投什麼？</label><div class="kpick" id="pKind"><button type="button" data-k="lunch">🍱 午餐</button><button type="button" data-k="tea">🧋 下午茶</button><button type="button" data-k="food">🍜 美食・聚餐</button></div></div>
   <div class="f"><label class="l" for="pTitle">題目</label><input type="text" id="pTitle" maxlength="40"></div>
-  <div class="f"><label class="l">候選店家（2–3 家，從清單選；🔄 換一家）</label>
+  <div class="f"><label class="l">候選店家（2–5 家，從清單選；🔄 換一家）</label>
     <div class="qrow"><input type="text" id="pO1" list="storeList" maxlength="80"><button type="button" class="btn sm" data-re="pO1" aria-label="換一家">🔄</button></div>
     <div class="qrow"><input type="text" id="pO2" list="storeList" maxlength="80"><button type="button" class="btn sm" data-re="pO2" aria-label="換一家">🔄</button></div>
-    <div class="qrow"><input type="text" id="pO3" list="storeList" maxlength="80" placeholder="（選填）"><button type="button" class="btn sm" data-re="pO3" aria-label="換一家">🔄</button></div></div>
-  <div class="f"><label class="l" for="pDur">投票時間</label><select id="pDur"><option value="3">3 分鐘</option><option value="5" selected>5 分鐘</option><option value="10">10 分鐘</option><option value="15">15 分鐘</option></select></div>
-  <div class="hint">時間到自動公布結果；平手或沒人投票時，由骰子從最高票的店裡選一家。</div>
+    <div class="qrow"><input type="text" id="pO3" list="storeList" maxlength="80" placeholder="（選填）"><button type="button" class="btn sm" data-re="pO3" aria-label="換一家">🔄</button></div>
+    <div class="qrow"><input type="text" id="pO4" list="storeList" maxlength="80" placeholder="（選填）"><button type="button" class="btn sm" data-re="pO4" aria-label="換一家">🔄</button></div>
+    <div class="qrow"><input type="text" id="pO5" list="storeList" maxlength="80" placeholder="（選填）"><button type="button" class="btn sm" data-re="pO5" aria-label="換一家">🔄</button></div></div>
+  <div class="f"><label class="l" for="pDur">投票時間</label><select id="pDur"><option value="3">3 分鐘</option><option value="5" selected>5 分鐘</option><option value="10">10 分鐘</option><option value="15">15 分鐘</option><option value="30">30 分鐘</option><option value="60">1 小時</option><option value="180">3 小時</option><option value="1440">1 天</option><option value="4320">3 天</option></select></div>
+  <div class="hint">時間到自動公布結果；平手或沒人投票時，由骰子從最高票的店裡選一家。<br>🛡️ 防灌票：一人一票（可改票）、同暱稱只算一票、記名投票，投票開始後才出現的新身分會特別標示，發起人可以作廢可疑的票。</div>
 </div><footer><span class="err" id="perr"></span><button class="btn" id="pocancel">取消</button><button class="btn primary" id="posave" style="grid-column:auto">開始投票</button></footer></div></div>
 <div class="modal" id="revBox" role="dialog" aria-modal="true" aria-labelledby="rvtitle"><div class="sheet wsheet"><header><h2 id="rvtitle">吃得怎麼樣？</h2><button id="rvclose" aria-label="關閉">✕</button></header><div class="body">
   <p id="rStore" style="font-weight:700;margin:14px 0 0"></p>
@@ -1245,8 +1259,9 @@ body.searching .side>.about,body.searching .side>.copyright{order:6}
 </div><footer><span class="err" id="rerr"></span><button class="btn" id="rvskip">先不用</button><button class="btn primary" id="rvsave" style="grid-column:auto">送出</button></footer></div></div>
 <div class="modal" id="confirmBox"><div class="sheet" style="width:380px"><div class="body" style="padding:22px 20px 8px"><p id="confirmTxt" style="margin:0;font-size:15px"></p></div><footer><button class="btn" id="cNo">取消</button><button class="btn danger" id="cYes">確定刪除</button></footer></div></div>
 <div class="modal" id="nickBox" role="dialog" aria-modal="true" aria-labelledby="nktitle"><div class="sheet" style="width:400px"><header><h2 id="nktitle">先取個暱稱</h2><button id="nkclose" aria-label="關閉">✕</button></header><div class="body" style="padding:18px 20px 6px">
-<p style="margin:0 0 12px;font-size:14px;line-height:1.6">不用登入，填個暱稱就能揪團、投票、評價、貼網址新增店家。同事會看到這個名字。</p>
-<div class="f"><label class="l" for="nkIn">暱稱 <em>*</em></label><input type="text" id="nkIn" maxlength="12" placeholder="例如：小美、業務部阿明" autocomplete="nickname"></div>
+<p style="margin:0 0 12px;font-size:14px;line-height:1.6">不用登入，填上部門和名字就能揪團、投票、評價、貼網址新增店家。</p>
+<div class="f nkrow"><div><label class="l" for="nkDept">部門 <em>*</em></label><input type="text" id="nkDept" maxlength="6" placeholder="例如 AD" autocomplete="organization"></div><div><label class="l" for="nkIn">名字 <em>*</em><small>（最多 8 字）</small></label><input type="text" id="nkIn" maxlength="8" placeholder="例如 Iris" autocomplete="nickname"></div></div>
+<p style="margin:2px 0 0;font-size:12.5px;color:#444">同事會看到：<b id="nkPrev">AD Iris</b></p>
 <p class="err" id="nkErr" style="color:#C0392B;font-size:13px;min-height:18px;margin:6px 0 0"></p>
 <p style="margin:4px 0 0;font-size:12px;color:#777;line-height:1.5">暱稱和紀錄綁在這台裝置的瀏覽器。換電腦或清除瀏覽資料，會變成新的使用者。</p>
 </div><footer><button class="btn" id="nkLater">先逛逛</button><button class="btn primary" id="nkSave" style="grid-column:auto">開始使用</button></footer></div></div>
@@ -2301,10 +2316,19 @@ function tpDate(off){return new Date(Date.now()+8*3600e3+(off||0)*864e5).toISOSt
 function hashStr(t){var h=0;for(var i=0;i<t.length;i++)h=(h*31+t.charCodeAt(i))>>>0;return h;}
 function getNick(){try{return (localStorage.getItem('alp-nick')||'').trim();}catch(e){return '';}}
 var nickCb=null;
-function openNick(cb){nickCb=cb||null;$('nkIn').value=getNick();$('nkErr').textContent='';$('nktitle').textContent=getNick()?'修改暱稱':'先取個暱稱';$('nickBox').classList.add('show');setTimeout(function(){$('nkIn').focus();},50);}
-function needNick(){if(!SELFHOST||getNick())return true;openNick();return false;}
+function splitNick(n){n=String(n||'').trim();var m=n.match(/^(\S{1,6}) (.+)$/);return m?{dept:m[1],name:m[2]}:{dept:'',name:n};}
+function hasDept(n){return !!splitNick(n).dept;}
+function nkPrev(){var d=$('nkDept').value.replace(/\s+/g,''),n=$('nkIn').value.replace(/\s+/g,' ').trim();$('nkPrev').textContent=(d||'部門')+' '+(n||'名字');}
+function openNick(cb,why){nickCb=cb||null;var p=splitNick(getNick());$('nkDept').value=p.dept;$('nkIn').value=p.name;$('nkErr').textContent=why||'';nkPrev();$('nktitle').textContent=why?'補上部門':getNick()?'修改暱稱':'先填部門和名字';$('nickBox').classList.add('show');setTimeout(function(){(p.dept?$('nkIn'):$('nkDept')).focus();},50);}
+function needNick(){if(!SELFHOST)return true;var n=getNick();if(n&&hasDept(n))return true;openNick(null,n?'現在暱稱要加上部門，例如「AD Iris」，請補上後再繼續':'');return false;}
 function drawNick(){if(!SELFHOST)return;var n=getNick();var hn=$('hubNick');if(hn){hn.hidden=!myId;hn.textContent=n?'👤 '+n+'・修改':'👤 設定暱稱';}document.body.classList.toggle('has-nick',!!n);$('nickBtn').hidden=!myId;$('nickTxt').textContent=n||'設定暱稱';$('nickBtn').classList.toggle('solid',!n&&!!myId);}
-async function saveNick(){var v=$('nkIn').value.replace(/\s+/g,' ').trim();if(!v){$('nkErr').textContent='請輸入暱稱';return;}if(v.length>12){$('nkErr').textContent='暱稱最多 12 個字';return;}
+async function saveNick(){var dp=$('nkDept').value.replace(/\s+/g,''),nmv=$('nkIn').value.replace(/\s+/g,' ').trim();
+  if(!dp){$('nkErr').textContent='請填部門，例如 AD';$('nkDept').focus();return;}
+  if(Array.from(dp).length>6){$('nkErr').textContent='部門最多 6 個字';return;}
+  if(!nmv){$('nkErr').textContent='請填名字';$('nkIn').focus();return;}
+  if(Array.from(nmv).length>8){$('nkErr').textContent='名字最多 8 個字（不含部門）';return;}
+  var v=dp+' '+nmv;
+  var dup=Object.keys(PROF).some(function(u){return u!==myId&&PROF[u]&&PROF[u].name&&norm(PROF[u].name)===norm(v);});if(dup&&saveNick._ok!==v&&norm(v)!==norm(getNick())){saveNick._ok=v;$('nkErr').textContent='⚠️ 已經有同事叫「'+v+'」。投票時同名只算一票；如果是你自己的另一台裝置，再按一次儲存即可，不是的話請換個名字。';return;}
   var b=$('nkSave');b.disabled=true;try{if(userApi&&userApi.setName)await userApi.setName(v);try{localStorage.setItem('alp-nick',v);}catch(e){}PROF[myId]={name:v};$('nickBox').classList.remove('show');drawNick();toast('嗨，'+v+'！現在可以使用全部功能了');syncBoard();renderHub();var cb=nickCb;nickCb=null;if(cb)cb();}
   catch(e){$('nkErr').textContent='儲存失敗，請稍後再試';}finally{b.disabled=false;}}
 function needSocial(){if(!db||!myId){toast(noDbMsg());return false;}return needNick();}
@@ -2320,71 +2344,114 @@ function initSocial(){
 }
 function socChanged(){
   var ids={};['groups','joins','polls','votes','reviews','board'].forEach(function(k){Object.keys(SOC[k]).forEach(function(u){ids[u]=1;});});needProf(Object.keys(ids));
-  var n=todayGroups().filter(function(g){return !g.past;}).length+allPolls().filter(function(p){return !p.ended;}).length;
+  var n=upcomingGroups().length+allPolls().filter(function(p){return !p.ended;}).length;
   $('hubCnt').textContent=n;$('hubCnt').hidden=!n;
   renderHub();refreshDetail();
 }
-// ---- 揪團 ----
-function todayGroups(){
-  var t=tpDate(),now=taipeiNow().min,out=[];
-  Object.keys(SOC.groups).forEach(function(uid){var it=(SOC.groups[uid]||{}).items||{};Object.keys(it).forEach(function(k){var g=it[k];if(g&&g.date===t&&g.storeId&&!g.cancelled)out.push({id:k,host:uid,storeId:String(g.storeId),storeName:String(g.storeName||''),time:String(g.time||'12:00'),max:Math.max(2,Math.min(12,+g.max||4)),note:String(g.note||''),createdAt:g.createdAt});});});
-  out.forEach(function(g){g.members=[g.host];Object.keys(SOC.joins).forEach(function(uid){var j=SOC.joins[uid]||{};if(j.date===t&&j.joins&&j.joins[g.id]===g.host&&uid!==g.host)g.members.push(uid);});
-    g.full=g.members.length>=g.max;g.past=/^\d\d:\d\d$/.test(g.time)&&toMin(g.time)<now-20;g.mine=g.members.indexOf(myId)>=0;});
-  out.sort(function(a,b){return a.past-b.past||a.time.localeCompare(b.time);});return out;
+// ---- 共用：類型、保留天數、防灌票 ----
+var KEEP_DAYS=400,HIST_DAYS=31,histFilter='all';
+var GKINDS={lunch:{e:'🍱',n:'午餐',t:'12:00'},tea:{e:'🧋',n:'下午茶',t:'15:00'},dinner:{e:'🌙',n:'晚餐',t:'18:30'},food:{e:'🍜',n:'美食',t:'12:00'}};
+var PKINDS={lunch:{e:'🍱',n:'午餐',t:'今天中午吃哪家？',d:5},tea:{e:'🧋',n:'下午茶',t:'下午茶喝什麼？',d:10},food:{e:'🍜',n:'美食',t:'這次吃哪家？',d:60}};
+function kindOf(map,k){return map[k]?k:'lunch';}
+function cutoff(){return tpDate(-KEEP_DAYS);}
+function dayLabel(d){var t=tpDate();if(d===t)return '今天';if(d===tpDate(1))return '明天';if(d===tpDate(2))return '後天';if(d===tpDate(-1))return '昨天';return d.slice(5).replace('-','/')+'（週'+WD[new Date(d+'T12:00:00Z').getUTCDay()]+'）';}
+function dayFull(d){return d.slice(5).replace('-','/')+'（週'+WD[new Date(d+'T12:00:00Z').getUTCDay()]+'）'+(d===tpDate()?'・今天':d===tpDate(-1)?'・昨天':'');}
+function nameKey(uid){var n=uid===myId?getNick():((PROF[uid]&&PROF[uid].name)||'');return n?'n:'+norm(n):'u:'+uid;}
+function profSince(uid){return (PROF[uid]&&+PROF[uid].since)||0;}
+function isTeaish(s){return ['點心','手搖','咖啡廳'].some(function(c){return s.categories.indexOf(c)>=0;});}
+function isTeaStore(s){return isTeaish(s)&&s.categories.indexOf('餐廳')<0;}
+function nowKind(){var m=taipeiNow().min;return m<13*60+30?'lunch':m<17*60?'tea':'dinner';}
+function drawKind(id,cur){$(id).querySelectorAll('[data-k]').forEach(function(b){b.classList.toggle('on',b.dataset.k===cur);b.setAttribute('aria-pressed',b.dataset.k===cur?'true':'false');});}
+// ---- 揪團（隨時揪、可約之後的日期） ----
+function allGroups(){
+  var t=tpDate(),cut=cutoff(),now=taipeiNow().min,out=[];
+  Object.keys(SOC.groups).forEach(function(uid){var it=(SOC.groups[uid]||{}).items||{};Object.keys(it).forEach(function(k){var g=it[k];if(!g||!/^\d{4}-\d\d-\d\d$/.test(String(g.date))||g.date<cut)return;
+    out.push({id:k,host:uid,kind:kindOf(GKINDS,g.kind),date:String(g.date),storeId:g.storeId&&find(String(g.storeId))?String(g.storeId):'',storeName:String(g.storeName||''),time:/^\d\d:\d\d$/.test(String(g.time))?String(g.time):'12:00',max:Math.max(2,Math.min(20,+g.max||4)),note:String(g.note||''),cancelled:!!g.cancelled,createdAt:g.createdAt});});});
+  out.forEach(function(g){var seen={},mem=[g.host];seen[nameKey(g.host)]=1;
+    Object.keys(SOC.joins).forEach(function(uid){if(uid===g.host)return;var j=SOC.joins[uid]||{},v=j.joins&&j.joins[g.id],h=typeof v==='string'?(j.date===g.date?v:null):(v&&v.h);if(h!==g.host)return;var key=nameKey(uid);if(seen[key])return;seen[key]=1;mem.push(uid);});
+    g.members=mem;g.full=mem.length>=g.max;g.past=g.date<t||(g.date===t&&toMin(g.time)<now-20);g.mine=mem.indexOf(myId)>=0;g.live=!g.past&&!g.cancelled;});
+  out.sort(function(a,b){return (a.date+a.time).localeCompare(b.date+b.time);});return out;
 }
-var grpFor=null;
-function openGroupForm(s){
-  if(!needSocial())return;grpFor=s||null;
-  var n=taipeiNow().min,t=Math.ceil((n+10)/5)*5;if(n<11*60)t=12*60;
-  $('gStore').value=s?s.name:'';$('gTime').value=hhmm(t);$('gMax').value='4';$('gNote').value='';$('gerr').textContent='';
+function upcomingGroups(){return allGroups().filter(function(g){return g.live;});}
+var grpFor=null,gKind='lunch';
+function openGroupForm(s,kind){
+  if(!needSocial())return;grpFor=s||null;gKind=GKINDS[kind]?kind:(s&&isTeaStore(s)?'tea':nowKind());
+  var o='';for(var i=0;i<14;i++){var d=tpDate(i);o+='<option value="'+d+'">'+(i<3?dayLabel(d)+'　'+d.slice(5).replace('-','/'):dayLabel(d))+'</option>';}
+  $('gDate').innerHTML=o;$('gDate').value=tpDate();
+  $('gStore').value=s?s.name:'';$('gMax').value='4';$('gNote').value='';$('gerr').textContent='';drawKind('gKind',gKind);setGTime();
   $('grpBox').classList.add('show');
 }
+function setGTime(){var n=taipeiNow().min,t=toMin(GKINDS[gKind].t);if($('gDate').value===tpDate()&&n+10>t)t=Math.ceil((n+10)/5)*5;$('gTime').value=hhmm(Math.min(t,23*60+55));}
 function storeByName(v){v=String(v||'').trim();if(!v)return null;for(var i=0;i<all.length;i++)if(all[i].name===v)return all[i];var k=norm(v);for(var j=0;j<all.length;j++)if(norm(all[j].name)===k)return all[j];return null;}
 async function saveGroup(){
-  var s=storeByName($('gStore').value),time=$('gTime').value,max=+$('gMax').value,note=$('gNote').value.trim();
-  if(!s){$('gerr').textContent='請從清單選一家店';return;}if(!/^\d\d:\d\d$/.test(time)){$('gerr').textContent='請填出發時間';return;}
-  var t=tpDate();
-  try{await writeOwn('groups',function(d){var it=d.items||{};Object.keys(it).forEach(function(k){if(!it[k]||it[k].date!==t)delete it[k];});it[newItemId()]={storeId:s.id,storeName:s.name,time:time,max:max,note:note,date:t,createdAt:new Date().toISOString()};d.items=it;});
-    $('grpBox').classList.remove('show');toast('🙋 已發起揪團：'+time+' '+s.name);hubTab='grp';openHub();}
+  var raw=$('gStore').value.trim(),s=storeByName(raw),date=$('gDate').value,time=$('gTime').value,max=+$('gMax').value,note=$('gNote').value.trim();
+  if(raw&&!s){$('gerr').textContent='請從清單選一家店，或留空（地點待定）';return;}
+  if(!/^\d\d:\d\d$/.test(time)){$('gerr').textContent='請填時間';return;}
+  if(date===tpDate()&&toMin(time)<taipeiNow().min-5){$('gerr').textContent='這個時間已經過了，請改時間或日期';return;}
+  if(upcomingGroups().filter(function(g){return g.host===myId;}).length>=10){$('gerr').textContent='你已經有 10 個還沒出發的揪團，先取消一些再發起';return;}
+  var cut=cutoff();
+  try{await writeOwn('groups',function(d){var it=d.items||{};Object.keys(it).forEach(function(k){if(!it[k]||!it[k].date||it[k].date<cut)delete it[k];});it[newItemId()]={kind:gKind,date:date,time:time,storeId:s?s.id:'',storeName:s?s.name:'',max:max,note:note,createdAt:new Date().toISOString()};d.items=it;});
+    $('grpBox').classList.remove('show');toast('🙋 已發起揪團：'+dayLabel(date)+' '+time+'・'+(s?s.name:'地點待定'));hubTab='grp';openHub();}
   catch(e){permErr(e);}
 }
+function migJoins(d){if(d.joins&&d.date)Object.keys(d.joins).forEach(function(k){if(typeof d.joins[k]==='string')d.joins[k]={h:d.joins[k],d:d.date};});delete d.date;d.joins=d.joins||{};var cut=cutoff();Object.keys(d.joins).forEach(function(k){var v=d.joins[k];if(!v||typeof v!=='object'||!v.d||v.d<cut)delete d.joins[k];});}
 async function joinGroup(g,on){
-  if(!needSocial())return;var t=tpDate();
+  if(!needSocial())return;
   if(on&&g.full){toast('這團已經滿了');return;}
-  try{await writeOwn('groupJoins',function(d){if(d.date!==t){d.date=t;d.joins={};}d.joins=d.joins||{};if(on)d.joins[g.id]=g.host;else delete d.joins[g.id];});toast(on?'已加入，'+g.time+' 一起出發！':'已退出這團');}
+  try{await writeOwn('groupJoins',function(d){migJoins(d);if(on)d.joins[g.id]={h:g.host,d:g.date};else delete d.joins[g.id];});toast(on?'已加入，'+dayLabel(g.date)+' '+g.time+' 一起出發！':'已退出這團');}
   catch(e){permErr(e);}
 }
 async function cancelGroup(g){try{await writeOwn('groups',function(d){if(d.items&&d.items[g.id])d.items[g.id].cancelled=true;});toast('已取消這團');}catch(e){permErr(e);}}
-// ---- 投票 ----
+// ---- 投票（午餐／下午茶／美食，防灌票） ----
+function voteEntry(v,p){var e=v.votes&&v.votes[p.id];if(!e)return null;if(typeof e==='string')return v.date===p.date?{s:e,at:''}:null;return e.s?{s:String(e.s),at:String(e.at||'')}:null;}
 function allPolls(){
-  var t=tpDate(),out=[];
-  Object.keys(SOC.polls).forEach(function(uid){var it=(SOC.polls[uid]||{}).items||{};Object.keys(it).forEach(function(k){var p=it[k];if(p&&p.date===t&&Array.isArray(p.options))out.push({id:k,host:uid,title:String(p.title||'今天中午吃哪家？'),options:p.options.map(String).filter(function(o){return find(o);}).slice(0,4),endsAt:p.endsAt,createdAt:p.createdAt});});});
-  out.forEach(function(p){p.count={};p.options.forEach(function(o){p.count[o]=0;});p.mine=null;p.total=0;
-    Object.keys(SOC.votes).forEach(function(uid){var v=SOC.votes[uid]||{};var c=v.date===t&&v.votes?v.votes[p.id]:null;if(c&&p.count[c]!=null){p.count[c]++;p.total++;if(uid===myId)p.mine=c;}});
+  var cut=cutoff(),out=[];
+  Object.keys(SOC.polls).forEach(function(uid){var it=(SOC.polls[uid]||{}).items||{};Object.keys(it).forEach(function(k){var p=it[k];if(!p||!Array.isArray(p.options)||p.options.length<2||!p.date||p.date<cut)return;var kd=kindOf(PKINDS,p.kind);
+    out.push({id:k,host:uid,kind:kd,date:String(p.date),title:String(p.title||PKINDS[kd].t),options:p.options.map(String).filter(function(o){return find(o);}).slice(0,5),endsAt:p.endsAt,createdAt:p.createdAt,voided:Array.isArray(p.voided)?p.voided.map(String):[]});});});
+  out.forEach(function(p){p.count={};p.voters={};p.options.forEach(function(o){p.count[o]=0;p.voters[o]=[];});p.mine=null;p.total=0;p.dups=0;p.voidList=[];
+    var start=Date.parse(p.createdAt)||0,best={};
+    Object.keys(SOC.votes).forEach(function(uid){var e=voteEntry(SOC.votes[uid]||{},p);if(!e||p.count[e.s]==null)return;if(uid===myId)p.mine=e.s;
+      if(p.voided.indexOf(uid)>=0){p.voidList.push({uid:uid,s:e.s});return;}
+      var key=nameKey(uid),r={uid:uid,s:e.s,at:e.at,fresh:!!(start&&profSince(uid)>start+60000)};
+      if(best[key]){p.dups++;if(r.at>best[key].at)best[key]=r;}else best[key]=r;});
+    Object.keys(best).forEach(function(k){var r=best[k];p.count[r.s]++;p.total++;p.voters[r.s].push(r);});
     p.left=Date.parse(p.endsAt)-Date.now();p.ended=!(p.left>0);
     if(p.ended&&p.options.length){var mx=Math.max.apply(null,p.options.map(function(o){return p.count[o];}));var top=p.options.filter(function(o){return p.count[o]===mx;});p.tie=top.length>1;p.winner=top[hashStr(p.id)%top.length];}});
   out.sort(function(a,b){return a.ended-b.ended||String(b.createdAt).localeCompare(String(a.createdAt));});return out;
 }
-function pollPick(exclude){var p=firstPool().pool.filter(function(s){return exclude.indexOf(s.id)<0;});if(!p.length)p=all.filter(function(s){return s.categories.indexOf('餐廳')>=0&&exclude.indexOf(s.id)<0;});return p[Math.floor(Math.random()*p.length)];}
-function openPollForm(s){
-  if(!needSocial())return;
-  var ids=s?[s.id]:[];while(ids.length<3){var x=pollPick(ids);if(!x)break;ids.push(x.id);}
-  ['pO1','pO2','pO3'].forEach(function(id,i){$(id).value=ids[i]?find(ids[i]).name:'';});
-  $('pTitle').value='今天中午吃哪家？';$('pDur').value='5';$('perr').textContent='';$('pollBox').classList.add('show');
+var pKind='lunch',pollFor=null,P_IDS=['pO1','pO2','pO3','pO4','pO5'];
+function pollPick(exclude,kind){kind=kind||pKind;var base=kind==='tea'?all.filter(function(s){return isTeaish(s)&&walkInfo(s).mins<=15;}):kind==='lunch'?firstPool().pool:all.filter(function(s){return s.categories.indexOf('餐廳')>=0;});
+  var p=base.filter(function(s){return exclude.indexOf(s.id)<0;});if(!p.length)p=all.filter(function(s){return !isConv(s)&&exclude.indexOf(s.id)<0;});return p[Math.floor(Math.random()*p.length)];}
+function fillPollOpts(){var ids=pollFor?[pollFor.id]:[];while(ids.length<3){var x=pollPick(ids);if(!x)break;ids.push(x.id);}P_IDS.forEach(function(id,i){$(id).value=ids[i]?find(ids[i]).name:'';});}
+function setPollKind(k){var old=PKINDS[pKind];pKind=k;drawKind('pKind',k);var t=$('pTitle');if(!t.value.trim()||t.value===old.t)t.value=PKINDS[k].t;$('pDur').value=String(PKINDS[k].d);fillPollOpts();}
+function openPollForm(s,kind){
+  if(!needSocial())return;pollFor=s||null;pKind=PKINDS[kind]?kind:(s&&isTeaStore(s)?'tea':nowKind()==='tea'?'tea':'lunch');
+  drawKind('pKind',pKind);$('pTitle').value=PKINDS[pKind].t;$('pDur').value=String(PKINDS[pKind].d);fillPollOpts();$('perr').textContent='';$('pollBox').classList.add('show');
 }
 async function savePoll(){
-  var opts=[],seen={};['pO1','pO2','pO3'].forEach(function(id){var s=storeByName($(id).value);if(s&&!seen[s.id]){seen[s.id]=1;opts.push(s.id);}});
-  if(opts.length<2){$('perr').textContent='至少要有 2 家不同的店（請從清單選）';return;}
-  var t=tpDate(),dur=+$('pDur').value||5,title=$('pTitle').value.trim()||'今天中午吃哪家？';
-  try{await writeOwn('polls',function(d){var it=d.items||{};Object.keys(it).forEach(function(k){if(!it[k]||it[k].date!==t)delete it[k];});it[newItemId()]={title:title,options:opts,date:t,endsAt:new Date(Date.now()+dur*60000).toISOString(),createdAt:new Date().toISOString()};d.items=it;});
-    $('pollBox').classList.remove('show');toast('🗳️ 投票開始，'+dur+' 分鐘後公布結果');hubTab='poll';openHub();}
+  var opts=[],seen={},bad=false;P_IDS.forEach(function(id){var v=$(id).value.trim();if(!v)return;var s=storeByName(v);if(!s){bad=true;return;}if(!seen[s.id]){seen[s.id]=1;opts.push(s.id);}});
+  if(bad){$('perr').textContent='有店名不在清單裡，請從清單選';return;}
+  if(opts.length<2){$('perr').textContent='至少要有 2 家不同的店';return;}
+  if(allPolls().filter(function(p){return p.host===myId&&!p.ended;}).length>=5){$('perr').textContent='你已經有 5 個進行中的投票，等結束後再發起';return;}
+  var t=tpDate(),dur=+$('pDur').value||5,title=$('pTitle').value.trim()||PKINDS[pKind].t,cut=cutoff();
+  try{await writeOwn('polls',function(d){var it=d.items||{};Object.keys(it).forEach(function(k){if(!it[k]||!it[k].date||it[k].date<cut)delete it[k];});it[newItemId()]={kind:pKind,title:title,options:opts,date:t,endsAt:new Date(Date.now()+dur*60000).toISOString(),createdAt:new Date().toISOString(),voided:[]};d.items=it;});
+    $('pollBox').classList.remove('show');toast('🗳️ 投票開始，'+durTxt(dur)+'後公布結果');hubTab='poll';openHub();}
   catch(e){permErr(e);}
 }
+function durTxt(m){return m>=1440?Math.round(m/1440)+' 天':m>=60?Math.round(m/60)+' 小時':m+' 分鐘';}
 async function castVote(p,sid){
-  if(!needSocial())return;if(p.ended){toast('投票已經結束了');return;}var t=tpDate();
-  try{await writeOwn('pollVotes',function(d){if(d.date!==t){d.date=t;d.votes={};}d.votes=d.votes||{};d.votes[p.id]=sid;});toast('已投給「'+find(sid).name+'」');}
+  if(!needSocial())return;if(p.ended){toast('投票已經結束了');return;}
+  if(p.voided.indexOf(myId)>=0){toast('你的票被發起人作廢了，有誤會請直接找發起人');return;}
+  var cut=cutoff();
+  try{await writeOwn('pollVotes',function(d){if(d.votes&&d.date)Object.keys(d.votes).forEach(function(k){if(typeof d.votes[k]==='string')d.votes[k]={s:d.votes[k],d:d.date,at:''};});delete d.date;d.votes=d.votes||{};
+      Object.keys(d.votes).forEach(function(k){var v=d.votes[k];if(!v||typeof v!=='object'||!v.d||v.d<cut)delete d.votes[k];});d.votes[p.id]={s:sid,d:p.date,at:new Date().toISOString()};});
+    toast(p.mine&&p.mine!==sid?'已改投「'+find(sid).name+'」':'已投給「'+find(sid).name+'」');}
   catch(e){permErr(e);}
 }
+async function setVoid(p,uid,on){if(p.host!==myId)return;
+  try{await writeOwn('polls',function(d){var it=d.items&&d.items[p.id];if(!it)return;var a=(Array.isArray(it.voided)?it.voided:[]).filter(function(x){return x!==uid;});if(on)a.push(uid);it.voided=a;});toast(on?'已作廢「'+nm(uid)+'」的票':'已恢復「'+nm(uid)+'」的票');}
+  catch(e){permErr(e);}}
+async function endPoll(p){if(p.host!==myId)return;try{await writeOwn('polls',function(d){var it=d.items&&d.items[p.id];if(it)it.endsAt=new Date().toISOString();});toast('投票已結束，公布結果');}catch(e){permErr(e);}}
 function cd(ms){ms=Math.max(0,ms);var s=Math.ceil(ms/1000);return Math.floor(s/60)+':'+String(s%60).padStart(2,'0');}
 // ---- 評價 ----
 function reviewsFor(sid){var out=[];Object.keys(SOC.reviews).forEach(function(uid){var r=((SOC.reviews[uid]||{}).items||{})[sid];if(r&&(r.rec==='up'||r.rec==='down'))out.push({uid:uid,rec:r.rec,text:String(r.text||''),date:String(r.date||'')});});out.sort(function(a,b){return b.date.localeCompare(a.date);});return out;}
@@ -2406,10 +2473,10 @@ async function saveReview(){
 }
 function socialHTML(s){
   if(isConv(s))return '';
-  var rv=reviewsFor(s.id),up=rv.filter(function(r){return r.rec==='up';}).length,dn=rv.length-up,gs=todayGroups().filter(function(g){return g.storeId===s.id&&!g.past;});
+  var rv=reviewsFor(s.id),up=rv.filter(function(r){return r.rec==='up';}).length,dn=rv.length-up,gs=upcomingGroups().filter(function(g){return g.storeId===s.id;});
   var h='<div class="soc"><div class="sh"><b>👥 同事怎麼說</b>'+(rv.length?'<span>👍 '+up+'・👎 '+dn+'</span>':'<span class="m">還沒有人評價</span>')+'</div>';
   rv.filter(function(r){return r.text;}).slice(0,3).forEach(function(r){h+='<div class="rv">'+(r.rec==='up'?'👍':'👎')+' 「'+esc(r.text)+'」<small>— '+esc(nm(r.uid))+'・'+esc(r.date.slice(5))+'</small></div>';});
-  gs.forEach(function(g){h+='<div class="rv">🙋 '+esc(nm(g.host))+' 揪團，'+esc(g.time)+' 出發（'+g.members.length+'/'+g.max+'）<button class="lnk" data-soc="hub">看揪團</button></div>';});
+  gs.forEach(function(g){h+='<div class="rv">🙋 '+esc(nm(g.host))+' 揪團，'+esc(dayLabel(g.date))+' '+esc(g.time)+' 出發（'+g.members.length+'/'+g.max+'）<button class="lnk" data-soc="hub">看揪團</button></div>';});
   return h+'<div class="sbtn"><button class="btn sm" data-soc="grp">🙋 揪團這家</button><button class="btn sm" data-soc="poll">🗳️ 發起投票</button><button class="btn sm" data-soc="rev">✍️ 評價</button></div></div>';
 }
 function bindSoc(root,s){root.querySelectorAll('[data-soc]').forEach(function(b){b.onclick=function(){var a=b.dataset.soc;$('diceBox').classList.remove('show');if(a==='grp')openGroupForm(s);else if(a==='poll')openPollForm(s);else if(a==='rev'){if(needSocial())openReview(s);}else{hubTab='grp';openHub();}};});}
@@ -2427,23 +2494,18 @@ function renderHub(){
   $('hubTabs').querySelectorAll('[data-tab]').forEach(function(b){b.classList.toggle('on',b.dataset.tab===hubTab);b.setAttribute('aria-selected',b.dataset.tab===hubTab?'true':'false');});
   var h='',el=$('hubBody');
   if(hubTab==='grp'){
-    var gs=todayGroups();
-    h='<div class="hhead"><p>今天的午餐團，按「加入」就一起出發。</p><button class="btn primary sm" data-h="newgrp">＋ 發起揪團</button></div>';
-    if(!gs.length)h+='<p class="hempty">今天還沒有人揪團，發起第一團吧！</p>';
-    gs.forEach(function(g){var s=find(g.storeId),w=s?walkInfo(s).mins:null;
-      h+='<div class="hcard'+(g.past?' dim':'')+'"><h4>🙋 '+esc(g.time)+' 出發・'+esc(s?s.name:g.storeName)+'</h4><div class="m">'+(w?'🚶 走路 '+w+' 分・':'')+'發起人：'+esc(nm(g.host))+(g.past?'・已出發':'')+'</div>'+(g.note?'<div style="margin-top:4px">💬 '+esc(g.note)+'</div>':'')+
-        '<div style="margin-top:6px">成員（'+g.members.length+'/'+g.max+'）：'+g.members.map(function(u){return esc(nm(u));}).join('、')+(g.full?'　<b>已額滿</b>':'')+'</div><div class="acts">'+
-        (g.host===myId?(g.past?'':'<button class="btn sm danger" data-h="cancel" data-g="'+esc(g.id)+'">取消這團</button>'):g.mine?'<button class="btn sm" data-h="leave" data-g="'+esc(g.id)+'">退出</button>':(g.past||g.full?'':'<button class="btn primary sm" data-h="join" data-g="'+esc(g.id)+'">＋ 加入</button>'))+
-        (s?'<button class="btn sm" data-h="see" data-s="'+esc(s.id)+'">看店家</button>':'')+'</div></div>';});
+    var gs=upcomingGroups();
+    h='<div class="hhead"><p>隨時都能揪：午餐、下午茶、晚餐都可以，也能約之後的日子。</p><button class="btn primary sm" data-h="newgrp">＋ 發起揪團</button></div>';
+    if(!gs.length)h+='<p class="hempty">目前沒有揪團，發起第一團吧！</p>';
+    var lastD='';
+    gs.forEach(function(g){if(g.date!==lastD){lastD=g.date;h+='<div class="hdate">📅 '+esc(dayFull(g.date))+'</div>';}h+=grpCard(g);});
   }else if(hubTab==='poll'){
-    var ps=allPolls();
-    h='<div class="hhead"><p>選不出來？丟 2–3 家讓大家投票，時間到自動公布。</p><button class="btn primary sm" data-h="newpoll">＋ 發起投票</button></div>';
-    if(!ps.length)h+='<p class="hempty">今天還沒有投票。</p>';
-    ps.forEach(function(p){var mx=Math.max.apply(null,[1].concat(p.options.map(function(o){return p.count[o];})));
-      h+='<div class="hcard"><h4>🗳️ '+esc(p.title)+'</h4><div class="m">發起人：'+esc(nm(p.host))+'・'+p.total+' 票・'+(p.ended?'已結束':'剩 <b data-cd="'+esc(p.endsAt)+'">'+cd(p.left)+'</b>')+'</div>';
-      if(p.ended&&p.winner){var ws=find(p.winner);h+='<div class="pres">🏆 結果：<b>'+esc(ws.name)+'</b>（'+p.count[p.winner]+' 票）'+(p.tie?'<br><small>'+(p.total?'平手，':'沒人投票，')+'由骰子決定 🎲</small>':'')+'</div>';}
-      p.options.forEach(function(o){var s=find(o),c=p.count[o];h+='<div class="vopt'+(p.ended&&p.winner===o?' win':'')+(p.mine===o?' my':'')+'"><span class="vname">'+esc(s.name)+(p.mine===o?' ✓':'')+'</span><span>'+(p.ended?'':'<button class="btn sm'+(p.mine===o?' primary':'')+'" data-h="vote" data-p="'+esc(p.id)+'" data-s="'+esc(o)+'">'+(p.mine===o?'已投':'投這家')+'</button> ')+c+' 票</span><span class="vbar"><i style="width:'+Math.round(c/mx*100)+'%"></i></span></div>';});
-      h+='<div class="acts">'+(p.ended&&p.winner?'<button class="btn primary sm" data-h="see" data-s="'+esc(p.winner)+'">看這家</button><button class="btn sm" data-h="grpwin" data-s="'+esc(p.winner)+'">🙋 揪團去吃</button>':'')+'</div></div>';});
+    var ps=allPolls().filter(function(p){return !p.ended||Date.now()-Date.parse(p.endsAt)<12*3600e3;});
+    h='<div class="hhead"><p>午餐、下午茶、聚餐選不出來？丟幾家讓大家投，時間到自動公布。</p><button class="btn primary sm" data-h="newpoll">＋ 發起投票</button></div>';
+    if(!ps.length)h+='<p class="hempty">目前沒有投票。結束超過 12 小時的投票在「📜 紀錄」。</p>';
+    ps.forEach(function(p){h+=pollCard(p);});
+  }else if(hubTab==='hist'){
+    h=histHTML();
   }else if(hubTab==='top'){
     var ts=topStores();
     h='<div class="hhead"><p>同事吃完按「推」最多的店。吃過的店按「我去吃過了」就能評價。</p></div>';
@@ -2460,14 +2522,74 @@ function renderHub(){
   el.innerHTML=h;
   var hm=$('hideMe');if(hm)hm.onchange=async function(){var v=hm.checked;try{await writeOwn('board',function(d){d.hidden=v;var b=boardStats();d.total=b.total;d.month=b.month;d.monthKey=b.monthKey;d.zones=b.zones;});toast(v?'已從排行榜隱藏':'已顯示在排行榜');}catch(e){hm.checked=!v;permErr(e);}};
 }
+function grpCard(g){var s=g.storeId?find(g.storeId):null,w=s?walkInfo(s).mins:null,K=GKINDS[g.kind];
+  return '<div class="hcard'+(g.past||g.cancelled?' dim':'')+'"><h4><span class="ktag">'+K.e+' '+K.n+'</span> '+esc(g.time)+' 出發・'+(s?esc(s.name):'<span class="tbd">地點待定</span>')+'</h4><div class="m">'+(w?'🚶 走路 '+w+' 分・':'')+'發起人：'+esc(nm(g.host))+(g.cancelled?'・已取消':g.past?'・已出發':'')+'</div>'+(g.note?'<div style="margin-top:4px">💬 '+esc(g.note)+'</div>':'')+
+    '<div style="margin-top:6px">成員（'+g.members.length+'/'+g.max+'）：'+g.members.map(function(u){return esc(nm(u));}).join('、')+(g.full?'　<b>已額滿</b>':'')+'</div><div class="acts">'+
+    (g.live?(g.host===myId?'<button class="btn sm danger" data-h="cancel" data-g="'+esc(g.id)+'">取消這團</button>':g.mine?'<button class="btn sm" data-h="leave" data-g="'+esc(g.id)+'">退出</button>':(g.full?'':'<button class="btn primary sm" data-h="join" data-g="'+esc(g.id)+'">＋ 加入</button>')):'')+
+    (s?'<button class="btn sm" data-h="see" data-s="'+esc(s.id)+'">看店家</button>':'')+'</div></div>';}
+function pollCard(p){var K=PKINDS[p.kind],host=p.host===myId,mx=Math.max.apply(null,[1].concat(p.options.map(function(o){return p.count[o];})));
+  var h='<div class="hcard"><h4><span class="ktag">'+K.e+' '+K.n+'</span> '+esc(p.title)+'</h4><div class="m">發起人：'+esc(nm(p.host))+'・'+p.total+' 票・'+(p.ended?'已結束':'剩 <b data-cd="'+esc(p.endsAt)+'">'+cd(p.left)+'</b>')+'</div>';
+  if(p.ended&&p.winner){var ws=find(p.winner);h+='<div class="pres">🏆 結果：<b>'+esc(ws.name)+'</b>（'+p.count[p.winner]+' 票）'+(p.tie?'<br><small>'+(p.total?'平手，':'沒人投票，')+'由骰子決定 🎲</small>':'')+'</div>';}
+  p.options.forEach(function(o){var s=find(o),c=p.count[o];
+    h+='<div class="vopt'+(p.ended&&p.winner===o?' win':'')+(p.mine===o?' my':'')+'"><span class="vname">'+esc(s.name)+(p.mine===o?' ✓':'')+'</span><span>'+(p.ended?'':'<button class="btn sm'+(p.mine===o?' primary':'')+'" data-h="vote" data-p="'+esc(p.id)+'" data-s="'+esc(o)+'">'+(p.mine===o?'已投':p.mine?'改投這家':'投這家')+'</button> ')+c+' 票</span><span class="vbar"><i style="width:'+Math.round(c/mx*100)+'%"></i></span>'+
+      (p.voters[o].length?'<span class="vwho">'+p.voters[o].map(function(r){return '<span class="vw'+(r.fresh?' fresh':'')+'"'+(r.fresh?' title="投票開始後才建立的新身分，請留意是否重複投票"':'')+'>'+esc(nm(r.uid))+(r.fresh?'<b class="nw">新身分</b>':'')+(host&&r.uid!==myId?'<button data-h="void" data-p="'+esc(p.id)+'" data-u="'+esc(r.uid)+'" aria-label="作廢這票" title="作廢這票">✕</button>':'')+'</span>';}).join('')+'</span>':'')+'</div>';});
+  var notes=['一人一票','同暱稱只算一票','記名投票'];if(p.dups)notes.push('已合併 '+p.dups+' 張重複票');if(p.voidList.length)notes.push('作廢 '+p.voidList.length+' 張');
+  h+='<div class="shield">🛡️ '+notes.join('・')+(host&&!p.ended?'<br>你是發起人：看到可疑的票可以按名字旁的 ✕ 作廢':'')+'</div>';
+  if(host&&p.voidList.length)h+='<div class="vwho" style="margin-top:6px">已作廢：'+p.voidList.map(function(r){return '<span class="vw void">'+esc(nm(r.uid))+'<button data-h="unvoid" data-p="'+esc(p.id)+'" data-u="'+esc(r.uid)+'" title="恢復這票">↩︎</button></span>';}).join('')+'</div>';
+  h+='<div class="acts">'+(p.ended&&p.winner?'<button class="btn primary sm" data-h="see" data-s="'+esc(p.winner)+'">看這家</button><button class="btn sm" data-h="grpwin" data-s="'+esc(p.winner)+'" data-k="'+esc(p.kind)+'">🙋 揪團去吃</button>':'')+(host&&!p.ended?'<button class="btn sm" data-h="endpoll" data-p="'+esc(p.id)+'">提早結束</button>':'')+'</div></div>';
+  return h;}
+var histPer='31';
+function histMonths(){var m={};allGroups().forEach(function(g){if(!g.live)m[g.date.slice(0,7)]=1;});allPolls().forEach(function(p){if(p.ended)m[p.date.slice(0,7)]=1;});return Object.keys(m).sort().reverse().slice(0,13);}
+function histRows(){
+  var per=histPer,f=histFilter,from=per==='31'?tpDate(-HIST_DAYS):per+'-01',to=per==='31'?'9999':per+'-32',rows=[];
+  var inP=function(d){return d>=from&&d<to;};
+  allGroups().forEach(function(g){if(g.live||!inP(g.date))return;if(f==='poll')return;if(f==='me'&&!g.mine)return;rows.push({d:g.date,t:g.time,type:'g',g:g});});
+  allPolls().forEach(function(p){if(!p.ended||!inP(p.date))return;if(f==='grp')return;if(f==='me'&&p.host!==myId&&!p.mine)return;rows.push({d:p.date,t:fmtTime(p.createdAt),type:'p',p:p});});
+  rows.sort(function(a,b){return (b.d+b.t).localeCompare(a.d+a.t);});return rows;
+}
+function fmtTime(iso){var t=Date.parse(iso);if(!t)return '';var d=new Date(t+8*3600e3);return String(d.getUTCHours()).padStart(2,'0')+':'+String(d.getUTCMinutes()).padStart(2,'0');}
+function perLabel(){return histPer==='31'?'近 '+HIST_DAYS+' 天':histPer.slice(0,4)+' 年 '+(+histPer.slice(5))+' 月';}
+function histHTML(){
+  var f=histFilter,rows=histRows(),months=histMonths();
+  var ng=0,ok=0,np=0,cnt={};rows.forEach(function(r){if(r.type==='g'){ng++;if(!r.g.cancelled&&r.g.members.length>1)ok++;if(!r.g.cancelled&&r.g.storeId)cnt[r.g.storeId]=(cnt[r.g.storeId]||0)+1;}else{np++;if(r.p.winner&&r.p.total)cnt[r.p.winner]=(cnt[r.p.winner]||0)+1;}});
+  var fav=Object.keys(cnt).sort(function(a,b){return cnt[b]-cnt[a];})[0];
+  var h='<div class="hbar"><select id="histPer" aria-label="選擇期間"><option value="31">近 '+HIST_DAYS+' 天</option>'+months.map(function(m){return '<option value="'+m+'"'+(histPer===m?' selected':'')+'>'+m.slice(0,4)+' 年 '+(+m.slice(5))+' 月</option>';}).join('')+'</select><button class="btn sm" data-h="export"'+(rows.length?'':' disabled')+'>⬇️ 下載紀錄（Excel）</button></div>';
+  h+='<div class="hfilt">'+[['all','全部'],['grp','🙋 揪團'],['poll','🗳️ 投票'],['me','👤 我參與的']].map(function(x){return '<button class="chip'+(f===x[0]?' on':'')+'" data-h="hf" data-f="'+x[0]+'">'+x[1]+'</button>';}).join('')+'</div>';
+  h+='<div class="hsum">'+perLabel()+(f==='me'?'（我參與的）':'')+'：揪團 <b>'+ng+'</b> 次'+(ng?'（成團 '+ok+'）':'')+'・投票 <b>'+np+'</b> 次'+(fav?'<br>最常一起去：<b>'+esc(find(fav).name)+'</b>（'+cnt[fav]+' 次）':'')+'</div>';
+  if(!rows.length)h+='<p class="hempty">這段時間還沒有紀錄。</p>';
+  var lastD='';
+  rows.forEach(function(r){if(r.d!==lastD){lastD=r.d;h+='<div class="hdate">'+esc(dayFull(r.d))+'</div>';}
+    if(r.type==='g'){var g=r.g,s=g.storeId?find(g.storeId):null,K=GKINDS[g.kind];
+      h+='<div class="hrow'+(g.cancelled?' dim':'')+'"><span class="hk">'+K.e+'</span><div><b>'+esc(g.time)+'・'+(s?esc(s.name):'地點待定')+'</b>'+(g.cancelled?'<span class="ktag">已取消</span>':'')+'<small>'+K.n+'揪團・'+g.members.length+' 人：'+g.members.map(function(u){return esc(nm(u));}).join('、')+'</small></div><span class="hact">'+(s?'<button class="btn sm" data-h="regrp" data-s="'+esc(s.id)+'" data-k="'+g.kind+'">再揪一次</button>':'')+'</span></div>';}
+    else{var p=r.p,K2=PKINDS[p.kind],w=p.winner?find(p.winner):null;
+      h+='<div class="hrow"><span class="hk">🗳️</span><div><b>'+esc(p.title)+(w&&p.total?' → 🏆 '+esc(w.name):'')+'</b><small>'+K2.e+' '+K2.n+'・共 '+p.total+' 票：'+p.options.map(function(o){return esc(find(o).name)+' '+p.count[o];}).join('・')+'・發起人 '+esc(nm(p.host))+(p.voidList.length?'・作廢 '+p.voidList.length:'')+'</small></div><span class="hact">'+(w?'<button class="btn sm" data-h="see" data-s="'+esc(w.id)+'">看店家</button>':'')+'</span></div>';}});
+  return h+'<p class="hnote">網站上保留最近 12 個月的紀錄。想永久保存，可以按「下載紀錄」存成 Excel 檔。</p>';
+}
+function exportHist(){
+  var rows=histRows();if(!rows.length){toast('這段時間沒有紀錄');return;}
+  var q=function(v){v=String(v==null?'':v);return /[",\n]/.test(v)?'"'+v.replace(/"/g,'""')+'"':v;};
+  var out=[['日期','時間','類型','種類','店家／題目','結果','人數／票數','名單／各店票數','發起人','備註']];
+  rows.slice().reverse().forEach(function(r){
+    if(r.type==='g'){var g=r.g,s=g.storeId?find(g.storeId):null;out.push([g.date,g.time,'揪團',GKINDS[g.kind].n,s?s.name:'地點待定',g.cancelled?'已取消':'已出發',g.members.length+' 人',g.members.map(nm).join('、'),nm(g.host),g.note]);}
+    else{var p=r.p,w=p.winner?find(p.winner):null;out.push([p.date,r.t,'投票',PKINDS[p.kind].n,p.title,w?(p.total?w.name:'（沒人投票）'+w.name)+(p.tie&&p.total?'（平手骰子決定）':''):'',p.total+' 票',p.options.map(function(o){return find(o).name+' '+p.count[o]+' 票（'+p.voters[o].map(function(v){return nm(v.uid);}).join('、')+'）';}).join('；'),nm(p.host),(p.voidList.length?'作廢 '+p.voidList.length+' 張：'+p.voidList.map(function(v){return nm(v.uid);}).join('、'):'')+(p.dups?(p.voidList.length?'；':'')+'合併重複票 '+p.dups+' 張':'')]);}
+  });
+  var csv='﻿'+out.map(function(r){return r.map(q).join(',');}).join('\r\n');
+  var name='ALP美食地圖_揪團投票紀錄_'+(histPer==='31'?'近31天_'+tpDate():histPer)+(histFilter!=='all'?'_'+{grp:'揪團',poll:'投票',me:'我參與的'}[histFilter]:'')+'.csv';
+  var a=document.createElement('a');a.href=URL.createObjectURL(new Blob([csv],{type:'text/csv;charset=utf-8'}));a.download=name;document.body.appendChild(a);a.click();setTimeout(function(){URL.revokeObjectURL(a.href);a.remove();},1000);
+  toast('已下載 '+rows.length+' 筆紀錄');
+}
+function hubChange(e){if(e.target.id==='histPer'){histPer=e.target.value;renderHub();}}
 function hubClick(e){
   var b=e.target.closest('[data-h]');if(!b)return;var a=b.dataset.h;
-  var g=b.dataset.g?todayGroups().filter(function(x){return x.id===b.dataset.g;})[0]:null;
+  var g=b.dataset.g?allGroups().filter(function(x){return x.id===b.dataset.g;})[0]:null;
+  var p=b.dataset.p?allPolls().filter(function(x){return x.id===b.dataset.p;})[0]:null;
   if(a==='newgrp')openGroupForm(null);else if(a==='newpoll')openPollForm(null);
   else if(a==='join'&&g)joinGroup(g,true);else if(a==='leave'&&g)joinGroup(g,false);else if(a==='cancel'&&g)cancelGroup(g);
-  else if(a==='vote'){var p=allPolls().filter(function(x){return x.id===b.dataset.p;})[0];if(p)castVote(p,b.dataset.s);}
+  else if(a==='vote'&&p)castVote(p,b.dataset.s);
+  else if(a==='void'&&p)setVoid(p,b.dataset.u,true);else if(a==='unvoid'&&p)setVoid(p,b.dataset.u,false);else if(a==='endpoll'&&p)endPoll(p);
+  else if(a==='hf'){histFilter=b.dataset.f;renderHub();}else if(a==='export')exportHist();
   else if(a==='see'){closeHub();select(b.dataset.s,{toMap:true});}
-  else if(a==='grpwin'){openGroupForm(find(b.dataset.s));}
+  else if(a==='grpwin'||a==='regrp'){var k=b.dataset.k;openGroupForm(find(b.dataset.s),k==='food'?'food':k);}
 }
 // ---- 心情問答與雨天模式 ----
 var MOOD={temp:'',budget:''};
@@ -2569,7 +2691,7 @@ function bind(){
   $('side').addEventListener('change',function(e){if(e.target.tagName==='SELECT'&&document.body.classList.contains('peek'))setTimeout(function(){e.target.blur();closePeek(600);},50);});
   window.addEventListener('resize',function(){setHH();var pinned=document.body.classList.contains('side-open');document.body.classList.toggle('peek',!pinned&&canPeek());});
   $('filtTgl').onclick=function(){document.body.classList.toggle('show-filt');};$('nickBtn').onclick=function(){openNick();};$('hubNick').onclick=function(){openNick();};$('nkSave').onclick=saveNick;$('nkLater').onclick=$('nkclose').onclick=function(){nickCb=null;$('nickBox').classList.remove('show');};
-  $('nkIn').addEventListener('keydown',function(e){if(e.key==='Enter'){e.preventDefault();saveNick();}});
+  ['nkIn','nkDept'].forEach(function(id){$(id).addEventListener('keydown',function(e){if(e.key==='Enter'){e.preventDefault();saveNick();}});$(id).addEventListener('input',nkPrev);});
   document.addEventListener('keydown',function(e){if(e.key==='Escape'&&$('nickBox').classList.contains('show')){$('nickBox').classList.remove('show');e.stopImmediatePropagation();return;}},true);
   document.addEventListener('keydown',function(e){if(e.key==='Escape'){if($('lightbox').classList.contains('show'))$('lightbox').classList.remove('show');else if(document.querySelector('#diceBox.show,#puzzleBox.show,#noteBox.show,#pendBox.show,#rollBox.show,#hubBox.show,#grpBox.show,#pollBox.show,#revBox.show'))document.querySelectorAll('#diceBox,#puzzleBox,#noteBox,#pendBox,#rollBox,#hubBox,#grpBox,#pollBox,#revBox').forEach(function(x){x.classList.remove('show');});else if(picking)endPick();else if($('welcome').classList.contains('show'))$('welcome').classList.remove('show');else if($('modal').classList.contains('show'))$('modal').classList.remove('show');else closeDetail();}});
   window.addEventListener('hashchange',fromHash);
@@ -2604,12 +2726,14 @@ function bind(){
   $('bigDice').onclick=firstRoll;
   $('wxbox').addEventListener('click',function(e){var b=e.target.closest('[data-rain]');if(!b)return;e.stopPropagation();setRainOff(b.dataset.rain==='off');toast(b.dataset.rain==='off'?'已顯示全部店家':'雨天模式：先看近的店');});
   $('moodBox').addEventListener('click',function(e){var b=e.target.closest('[data-v]');if(!b)return;moodTouched=true;MOOD[b.parentNode.dataset.g]=b.dataset.v;drawRollIntro();});
-  $('hubBtn').onclick=openHub;$('hclose').onclick=closeHub;$('hubBody').addEventListener('click',hubClick);
+  $('hubBtn').onclick=openHub;$('hclose').onclick=closeHub;$('hubBody').addEventListener('click',hubClick);$('hubBody').addEventListener('change',hubChange);
   $('hubBody').addEventListener('keydown',function(e){if(e.key==='Enter'&&e.target.closest('[data-h]'))hubClick(e);});
   $('hubTabs').addEventListener('click',function(e){var b=e.target.closest('[data-tab]');if(!b)return;hubTab=b.dataset.tab;renderHub();});
   $('gclose').onclick=$('gcancel').onclick=function(){$('grpBox').classList.remove('show');};$('gsave').onclick=saveGroup;
   $('poclose').onclick=$('pocancel').onclick=function(){$('pollBox').classList.remove('show');};$('posave').onclick=savePoll;
-  $('pollBox').addEventListener('click',function(e){var b=e.target.closest('[data-re]');if(!b)return;var ex=['pO1','pO2','pO3'].map(function(i){var x=storeByName($(i).value);return x?x.id:'';});var x=pollPick(ex);if(x)$(b.dataset.re).value=x.name;});
+  $('gKind').addEventListener('click',function(e){var b=e.target.closest('[data-k]');if(!b)return;gKind=b.dataset.k;drawKind('gKind',gKind);setGTime();});$('gDate').onchange=setGTime;
+  $('pKind').addEventListener('click',function(e){var b=e.target.closest('[data-k]');if(!b)return;setPollKind(b.dataset.k);});
+  $('pollBox').addEventListener('click',function(e){var b=e.target.closest('[data-re]');if(!b)return;var ex=P_IDS.map(function(i){var x=storeByName($(i).value);return x?x.id:'';});var x=pollPick(ex);if(x)$(b.dataset.re).value=x.name;});
   $('revPick').addEventListener('click',function(e){var b=e.target.closest('[data-rec]');if(!b)return;revRec=b.dataset.rec;drawRevPick();});
   $('rvclose').onclick=$('rvskip').onclick=function(){$('revBox').classList.remove('show');};$('rvsave').onclick=saveReview;$('rGo').onclick=firstRoll;
   $('rSkip').onclick=function(){$('rollBox').classList.remove('show');openWelcome();};

@@ -168,7 +168,18 @@
   var PROFS = {}, profWatch = false;
   function watchProfiles() {
     if (profWatch) return; profWatch = true;
-    fs.collection('profiles').onSnapshot(function (qs) { qs.docs.forEach(function (d) { var v = d.data() || {}; PROFS[d.id] = { name: String(v.name || '') }; }); }, function () {});
+    fs.collection('profiles').onSnapshot(function (qs) { qs.docs.forEach(function (d) { var v = d.data() || {}; PROFS[d.id] = { name: String(v.name || ''), since: tsMs(v.since, v.sinceC) }; }); }, function () {});
+  }
+  function tsMs(v, c) { if (v && typeof v.toMillis === 'function') return v.toMillis(); if (v && typeof v.seconds === 'number') return v.seconds * 1000; return typeof c === 'number' ? c : 0; }
+  // 暱稱：第一次建立時記下「身分建立時間」(since，伺服器時間)，之後不變；投票時用來標示投票開始後才出現的新身分
+  function putProfile(f, n) {
+    var ref = f.collection('profiles').doc(uid);
+    return ref.get().then(function (s) {
+      var o = s.exists ? (s.data() || {}) : {}, d = { name: String(n).slice(0, 20), by: uid };
+      if (o.since) { d.since = o.since; d.sinceC = typeof o.sinceC === 'number' ? o.sinceC : Date.now(); }
+      else { d.since = firebase.firestore.FieldValue.serverTimestamp(); d.sinceC = Date.now(); }
+      return ref.set(d);
+    });
   }
   function nick() { try { return (localStorage.getItem('alp-nick') || '').trim(); } catch (e) { return ''; } }
   function adminKeyFromUrl() {
@@ -188,21 +199,21 @@
           return ref.set({ key: key, at: firebase.firestore.FieldValue.serverTimestamp() }).then(function () { return true; }, function () { return false; });
         }, function () { return false; }).then(function (isAdmin) {
           var n = nick();
-          if (n) f.collection('profiles').doc(uid).set({ name: n, by: uid }).catch(function () {});
+          if (n) putProfile(f, n).catch(function () {});
           if (key) setTimeout(function () { alert(isAdmin ? '已設定為管理者，這台裝置可以使用後台功能。' : '管理者密碼不正確。'); }, 300);
           return { id: uid, name: n, canEdit: !!isAdmin, isOwner: false };
         });
       });
     },
     setName: function (name) {
-      return boot().then(function (f) { return f.collection('profiles').doc(uid).set({ name: String(name).slice(0, 12), by: uid }); }).then(function () { PROFS[uid] = { name: name }; }, function (e) { throw mapErr(e); });
+      return boot().then(function (f) { return putProfile(f, name); }).then(function () { PROFS[uid] = { name: name, since: (PROFS[uid] && PROFS[uid].since) || 0 }; }, function (e) { throw mapErr(e); });
     },
     profiles: function (ids) {
       return boot().then(function (f) {
         var out = {}, miss = [];
         ids.forEach(function (i) { if (PROFS[i]) out[i] = PROFS[i]; else miss.push(i); });
         return Promise.all(miss.map(function (i) {
-          return f.collection('profiles').doc(i).get().then(function (s) { if (s.exists) { PROFS[i] = { name: String(s.data().name || '') }; out[i] = PROFS[i]; } }, function () {});
+          return f.collection('profiles').doc(i).get().then(function (s) { if (s.exists) { var v = s.data() || {}; PROFS[i] = { name: String(v.name || ''), since: tsMs(v.since, v.sinceC) }; out[i] = PROFS[i]; } }, function () {});
         })).then(function () { return out; });
       });
     }
