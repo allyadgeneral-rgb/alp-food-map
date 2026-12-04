@@ -882,6 +882,8 @@ body.searching .side>.about,body.searching .side>.copyright{order:6}
 .mood{margin:12px 0 0;text-align:left}.mq{display:flex;align-items:center;gap:8px;margin:6px 0;font-size:13.5px;font-weight:700;flex-wrap:wrap}.mch{display:flex;gap:6px;flex-wrap:wrap}.mch button{border:1px solid var(--line);background:#fff;border-radius:var(--r);padding:5px 10px;font:inherit;font-size:13px;font-weight:400;cursor:pointer}.mch button.on{background:#000;color:#fff;border-color:#000}
 .rain.hot{background:#FFF1E6!important}.rain{margin-top:10px;background:#E8F1FF;border-radius:var(--r);padding:8px 10px;font-size:13.5px;text-align:left}
 .revpick{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:14px 0 6px}.revpick button{border:1.5px solid var(--line);background:#fff;border-radius:var(--r);padding:14px;font:inherit;font-size:18px;cursor:pointer}.revpick button.on{border-color:#000;background:#FAF054;font-weight:700}
+#modal.urlonly .body>*:not(#quickBox){display:none}#modal.urlonly #msave,#modal.urlonly #ferr{display:none}#modal.urlonly .quick{margin:0}
+.drec{margin:10px 0 0;font-size:13.5px;background:#FFF9C4;padding:7px 10px;border-radius:2px}
 .quick{border:1px dashed #000;border-radius:var(--r);padding:12px 14px;margin-top:14px;background:#FFFDE0}.quick .qrow{display:flex;gap:8px;margin:8px 0}.quick .qrow input{flex:1;min-width:0}.quick #qNote{width:100%;box-sizing:border-box}.quick .hint{font-size:12.5px;margin-top:6px}.orline{text-align:center;color:var(--muted);font-size:13px;margin:14px 0 0}
 .pitem{border-bottom:1px solid var(--line);padding:12px 0;display:grid;grid-template-columns:minmax(0,1fr) auto;gap:4px 10px;align-items:start}.pitem a{word-break:break-all;color:#000}.pitem .m{font-size:12.5px;color:var(--muted)}.pbadge{background:#FAF054;color:#000;border-radius:9px;padding:0 6px;font-size:12px;margin-left:4px}
 .poi{width:22px;height:22px;border-radius:50%;background:#fff;border:1px solid #888;display:grid;place-items:center;font-size:12px}
@@ -1145,7 +1147,7 @@ body.searching .side>.about,body.searching .side>.copyright{order:6}
   <div class="sheet">
     <header><h2 id="mtitle">新增店家</h2><button id="mclose" aria-label="關閉">✕</button></header>
     <div class="body">
-      <div class="quick" id="quickBox"><b>🔗 懶得填？只貼 Google 地圖網址就好</b>
+      <div class="quick" id="quickBox"><b id="qTitle">🔗 懶得填？只貼 Google 地圖網址就好</b>
         <div class="qrow"><input type="url" id="qUrl" maxlength="500" placeholder="https://maps.app.goo.gl/… 或 Google 地圖店家網址"><button class="btn primary" id="qSend" type="button">送出</button></div>
         <input type="text" id="qNote" maxlength="100" placeholder="想說的話（選填），例如：推薦牛肉麵、中午要排隊">
         <div class="hint" id="qHint">送出後由管理者在後台統一查好店名、地址、電話、營業時間等資料，再加到地圖上。</div></div>
@@ -1226,7 +1228,7 @@ body.searching .side>.about,body.searching .side>.copyright{order:6}
   <div class="f"><label class="l" for="nLm">順路地標（用頓號分隔）</label><input type="text" id="nLm" maxlength="120" placeholder="例如：郵局、50嵐、大樹藥局"></div>
   <div class="f"><label class="l">尖峰時段標籤</label><div class="tagpick" id="nTags"></div></div>
 </div><footer><span class="err" id="nerr"></span><button class="btn" id="ncancel">取消</button><button class="btn primary" id="nsave" style="grid-column:auto">儲存</button></footer></div></div>
-<div class="modal" id="pendBox" role="dialog" aria-modal="true" aria-labelledby="pdtitle"><div class="sheet"><header><h2 id="pdtitle">📥 待新增店家</h2><button id="pdclose" aria-label="關閉">✕</button></header><div class="body" id="pendBody"></div><footer><span class="hint" id="pendHint" style="grid-column:1/-1;margin:0">把這些網址交給 Claude：在對話裡說「處理待新增店家」，查好資料後會加到地圖並清空清單。</span></footer></div></div>
+<div class="modal" id="pendBox" role="dialog" aria-modal="true" aria-labelledby="pdtitle"><div class="sheet"><header><h2 id="pdtitle">📥 待新增店家</h2><button id="pdclose" aria-label="關閉">✕</button></header><div class="body" id="pendBody"></div><footer><div class="pendacts" style="grid-column:1/-1;display:flex;gap:8px;flex-wrap:wrap"><button class="btn primary sm" id="pendExp">⬇️ 匯出清單（給 Claude）</button><button class="btn sm danger" id="pendClr">🗑️ 全部清除</button></div><span class="hint" id="pendHint" style="grid-column:1/-1;margin:0">把這些網址交給 Claude：在對話裡說「處理待新增店家」，查好資料後會加到地圖並清空清單。</span></footer></div></div>
 <datalist id="storeList"></datalist>
 <div class="modal" id="hubBox" role="dialog" aria-modal="true" aria-labelledby="htitle"><div class="sheet"><header><h2 id="htitle">👥 一起吃</h2><button class="hnick" id="hubNick" hidden></button><button id="hclose" aria-label="關閉">✕</button></header>
   <div class="htabs" id="hubTabs" role="tablist"><button role="tab" data-tab="grp">🙋 揪團</button><button role="tab" data-tab="poll">🗳️ 投票</button><button role="tab" data-tab="hist">📜 紀錄</button><button role="tab" data-tab="top">👍 推薦榜</button><button role="tab" data-tab="rank">🏆 探索排行</button></div>
@@ -1648,7 +1650,7 @@ function showDetail(s){
   el.innerHTML='<div class="dhero"><div class="em">'+em+'</div><div><h2>'+esc(s.name)+'</h2>'+(s.nameNote?'<div class="dnote">⚠️ '+esc(s.nameNote)+'</div>':'')+'<div class="cmeta" style="margin-top:4px"><span class="badge b-'+st.k+'">'+esc(st.t)+'</span><span>'+esc(s.street)+'</span><span>'+esc(ZONES.filter(function(z){return z.id===zoneOf(s);})[0].name)+'</span></div></div><button class="close" id="dclose" aria-label="關閉">✕</button></div>'+
    '<div class="dbody">'+route+
    '<div class="actions"><a class="btn primary" id="navGo" href="'+navUrl(s)+'" target="_blank" rel="noopener">🧭 跟著 Google Map 走</a><a class="btn" href="'+mapsUrl(s)+'" target="_blank" rel="noopener">📍 Google 地圖・照片</a><button class="btn'+(VISITS[s.id]?' on':'')+'" id="visitBtn">'+(VISITS[s.id]?'✓ 去過了（'+esc(VISITS[s.id])+'）':'✅ 我去吃過了')+'</button><button class="btn" id="share" style="grid-column:1/-1">🔗 分享這家店</button></div>'+
-   '<div class="dtags">'+tags+'</div>'+(s.features?'<div class="dfeat">'+esc(s.features)+'</div>':'')+socialHTML(s)+
+   (s.recBy?'<div class="drec">💡 由 <b>'+esc(s.recBy)+'</b> 推薦'+(s.recAt?'（'+esc(s.recAt)+'）':'')+'</div>':'')+'<div class="dtags">'+tags+'</div>'+(s.features?'<div class="dfeat">'+esc(s.features)+'</div>':'')+socialHTML(s)+
    '<div class="info"><span class="k">📮</span><div class="v">'+esc(s.address||'未填寫')+(s.address?'<button class="copy" data-copy="'+esc(s.address)+'">複製</button>':'')+'</div>'+
    '<span class="k">🕒</span><div class="v">'+hoursTable(s)+'</div>'+
    '<span class="k">📞</span><div class="v">'+contactHTML(s)+'</div>'+
@@ -1689,13 +1691,16 @@ var picking=false;
 function openForm(s){
   if(!db||(SELFHOST&&!myId)){toast(noDbMsg());return;}if(!needNick())return;
   if(s&&!(canAdmin||(myId&&s.createdBy===myId))){toast('只有新增這家店的同事和管理者可以修改');return;}
-  if(!s&&!canAdmin&&contribOK===false){toast(PERM_MSG);return;}
-  if(!s&&!canAdmin&&contribOK===null){probeContrib().then(function(ok){if(ok)openForm(null);else toast(PERM_MSG);});return;}
+  var urlOnly=SELFHOST&&!s&&!canAdmin;
+  if(!urlOnly&&!s&&!canAdmin&&contribOK===false){toast(PERM_MSG);return;}
+  if(!urlOnly&&!s&&!canAdmin&&contribOK===null){probeContrib().then(function(ok){if(ok)openForm(null);else toast(PERM_MSG);});return;}
+  $('modal').classList.toggle('urlonly',urlOnly);
   form.editing=s||null;
   var d=s?s.raw:{};
-  $('mtitle').textContent=s?'編輯店家':'新增店家';$('quickBox').hidden=!!s;$('orLine').hidden=!!s;$('qUrl').value='';$('qNote').value='';
+  $('mtitle').textContent=s?'編輯店家':urlOnly?'推薦新店家':'新增店家';$('quickBox').hidden=!!s;$('orLine').hidden=!!s;$('qUrl').value='';$('qNote').value='';
   $('fName').value=d.name||'';$('fAddr').value=d.address||'';$('fPhone').value=d.phone||'';$('fLine').value=d.line||'';
   $('fMenu').value=d.menuText||'';$('fFeat').value=d.features||'';$('fHoursNote').value=d.hoursNote||'';$('fPrice').value=d.price||'';$('fGmap').value='';
+  $('qTitle').textContent=urlOnly?'🔗 貼上 Google 地圖的店家網址就好':'🔗 懶得填？只貼 Google 地圖網址就好';$('qHint').innerHTML=urlOnly?'在 Google 地圖找到店家 → 按「分享」→「複製連結」，貼上後送出。<br>管理者每月會統一查好店名、地址、營業時間、電話等資料加到地圖上，並標註是你推薦的 💡':'送出後由管理者在後台統一查好店名、地址、電話、營業時間等資料，再加到地圖上。';
   form.cats=new Set(s?s.categories:[]);if(!$('fCui').options.length)drawFormBits();$('fCui').value=s&&s.cuisineType?s.cuisineType:'';form.lat=s?s.lat:null;form.lng=s?s.lng:null;form.imgs=s?s.menuImages.slice():[];
   $('fStreet').innerHTML='<option value="">自動判斷</option>'+STREETS.map(function(n){return '<option>'+esc(n)+'</option>';}).join('');$('fStreet').value=d.street||'';
   form.days=new Set();$('fHoursUnknown').checked=!!s&&!s.hours;
@@ -1761,12 +1766,28 @@ async function sendQuick(){
   finally{btn.disabled=false;btn.textContent='送出';}
 }
 function renderPending(){
-  if(SELFHOST&&$('pendHint'))$('pendHint').textContent='點網址打開 Google 地圖核對資料，再用「＋ 新增店家」填進地圖，完成後按「刪除」清掉這筆。';
+  if(SELFHOST&&$('pendHint'))$('pendHint').textContent='每月按「匯出清單」，把檔案傳給 Claude 並說「處理待新增店家」。Claude 查好資料、做好新的 stores.json，上傳到 GitHub 後，再回來按「全部清除」。';
+  $('pendExp').disabled=!PENDING.length;$('pendClr').disabled=!PENDING.length;
   var n=PENDING.length;$('pendCnt').textContent=n;$('pendCnt').hidden=!n;
   var el=$('pendBody');if(!el)return;
   if(!n){el.innerHTML='<p style="margin:18px 0;color:var(--muted)">目前沒有待新增的店家 🎉</p>';return;}
   el.innerHTML=PENDING.map(function(p){var u=safeUrl(p.url);return '<div class="pitem"><div>'+(u?'<a href="'+esc(u)+'" target="_blank" rel="noopener">'+esc(u)+'</a>':esc(p.url))+(p.note?'<div>💬 '+esc(p.note)+'</div>':'')+'<div class="m">由 <span data-uid="'+esc(p.owner)+'">同事</span> 送出・'+esc(String(p.createdAt||'').slice(0,10))+'</div></div><button class="btn sm danger" data-pdel="'+esc(p.owner)+'|'+esc(p.id)+'">刪除</button></div>';}).join('');
   if(userApi){var ids=PENDING.map(function(p){return p.owner;}).filter(function(v,i,a){return v&&a.indexOf(v)===i;});userApi.profiles(ids).then(function(ps){el.querySelectorAll('[data-uid]').forEach(function(x){var p=ps[x.dataset.uid];if(p&&p.name)x.textContent=p.name;});}).catch(function(){});}
+}
+async function exportPending(){
+  if(!PENDING.length){toast('目前沒有待新增的店家');return;}
+  var ids=PENDING.map(function(p){return p.owner;}).filter(function(v,i,a){return v&&a.indexOf(v)===i;});
+  var ps={};try{if(userApi)ps=await userApi.profiles(ids)||{};}catch(e){}
+  var q=function(v){v=String(v==null?'':v);return /[",\n]/.test(v)?'"'+v.replace(/"/g,'""')+'"':v;};
+  var rows=[['送出時間','推薦人','Google 地圖網址','留言','owner','id']].concat(PENDING.slice().sort(function(a,b){return String(a.createdAt).localeCompare(String(b.createdAt));}).map(function(p){var t=Date.parse(p.createdAt);return [t?new Date(t+8*3600e3).toISOString().slice(0,16).replace('T',' '):'',(ps[p.owner]&&ps[p.owner].name)||'',p.url,p.note||'',p.owner,p.id];}));
+  var csv='﻿'+rows.map(function(r){return r.map(q).join(',');}).join('\r\n');
+  var a=document.createElement('a');a.href=URL.createObjectURL(new Blob([csv],{type:'text/csv;charset=utf-8'}));a.download='待新增店家_'+tpDate()+'.csv';document.body.appendChild(a);a.click();setTimeout(function(){URL.revokeObjectURL(a.href);a.remove();},1000);
+  toast('已匯出 '+PENDING.length+' 筆，把檔案傳給 Claude 就可以了');
+}
+async function clearPending(){
+  var by={};PENDING.forEach(function(p){(by[p.owner]=by[p.owner]||[]).push(p.id);});var n=0;
+  try{for(var o in by){var ref=db.collection('pendingUrls').doc(o),g=await ref.get();var items=g.exists&&g.data().items?JSON.parse(JSON.stringify(g.data().items)):{};by[o].forEach(function(id){if(items[id]){delete items[id];n++;}});await ref.set({items:items,updatedAt:new Date().toISOString()});}
+    toast('已清除 '+n+' 筆');}catch(e){toast('清除失敗，請稍後再試');}
 }
 async function delPending(owner,id){
   try{var ref=db.collection('pendingUrls').doc(owner),g=await ref.get();var items=g.exists&&g.data().items?JSON.parse(JSON.stringify(g.data().items)):{};delete items[id];await ref.set({items:items,updatedAt:new Date().toISOString()});toast('已刪除');}
@@ -1820,7 +1841,7 @@ async function saveForm(){
   }finally{btn.disabled=false;btn.textContent='儲存';}
 }
 function askDelete(s){
-  $('confirmTxt').textContent='確定要刪除「'+s.name+'」嗎？刪除後所有同事都看不到。';
+  $('confirmTxt').textContent='確定要刪除「'+s.name+'」嗎？刪除後所有同事都看不到。';$('cYes').textContent='確定刪除';
   $('confirmBox').classList.add('show');
   $('cYes').onclick=async function(){$('confirmBox').classList.remove('show');try{if(s.legacy)await db.collection('userStores').doc(s.docId).delete();else await writeItem(s.ownerDoc,s.docId,null);toast('已刪除');closeDetail();}catch(e){toast('刪除失敗：'+(e&&e.message||e));}};
 }
@@ -2715,6 +2736,7 @@ function bind(){
   $('qSend').onclick=sendQuick;$('qUrl').addEventListener('keydown',function(e){if(e.key==='Enter'){e.preventDefault();sendQuick();}});
   $('pendBtn').onclick=function(){renderPending();$('pendBox').classList.add('show');};
   $('pdclose').onclick=function(){$('pendBox').classList.remove('show');};
+  $('pendExp').onclick=exportPending;$('pendClr').onclick=function(){$('confirmTxt').textContent='確定要清除全部 '+PENDING.length+' 筆待新增店家嗎？請先確認新的店家資料已經上傳到網站。';$('cYes').textContent='全部清除';$('cYes').onclick=function(){$('confirmBox').classList.remove('show');$('cYes').textContent='確定刪除';clearPending();};$('confirmBox').classList.add('show');};
   $('pendBody').addEventListener('click',function(e){var b=e.target.closest('[data-pdel]');if(!b)return;var p=b.dataset.pdel.split('|');delPending(p[0],p[1]);});
   $('askBtn').onclick=openWelcome;
   $('puzzleBtn').onclick=openPuzzle;$('pclose').onclick=$('pDone').onclick=function(){$('puzzleBox').classList.remove('show');};
