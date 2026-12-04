@@ -884,6 +884,7 @@ body.searching .side>.about,body.searching .side>.copyright{order:6}
 .revpick{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:14px 0 6px}.revpick button{border:1.5px solid var(--line);background:#fff;border-radius:var(--r);padding:14px;font:inherit;font-size:18px;cursor:pointer}.revpick button.on{border-color:#000;background:#FAF054;font-weight:700}
 #modal.urlonly .body>*:not(#quickBox){display:none}#modal.urlonly #msave,#modal.urlonly #ferr{display:none}#modal.urlonly .quick{margin:0}
 .drec{margin:10px 0 0;font-size:13.5px;background:#FFF9C4;padding:7px 10px;border-radius:2px}
+#pollBox .qrow{display:flex;gap:8px;margin:0 0 6px}#pollBox .qrow input{flex:1;min-width:0}
 .quick{border:1px dashed #000;border-radius:var(--r);padding:12px 14px;margin-top:14px;background:#FFFDE0}.quick .qrow{display:flex;gap:8px;margin:8px 0}.quick .qrow input{flex:1;min-width:0}.quick #qNote{width:100%;box-sizing:border-box}.quick .hint{font-size:12.5px;margin-top:6px}.orline{text-align:center;color:var(--muted);font-size:13px;margin:14px 0 0}
 .pitem{border-bottom:1px solid var(--line);padding:12px 0;display:grid;grid-template-columns:minmax(0,1fr) auto;gap:4px 10px;align-items:start}.pitem a{word-break:break-all;color:#000}.pitem .m{font-size:12.5px;color:var(--muted)}.pbadge{background:#FAF054;color:#000;border-radius:9px;padding:0 6px;font-size:12px;margin-left:4px}
 .poi{width:22px;height:22px;border-radius:50%;background:#fff;border:1px solid #888;display:grid;place-items:center;font-size:12px}
@@ -1239,7 +1240,7 @@ body.searching .side>.about,body.searching .side>.copyright{order:6}
   <div class="f two"><div><label class="l" for="gDate">哪一天？</label><select id="gDate"></select></div><div><label class="l" for="gTime">幾點出發？</label><input type="time" id="gTime"></div></div>
   <div class="f two"><div><label class="l" for="gMax">最多幾人（含你）</label><select id="gMax"><option>2</option><option>3</option><option selected>4</option><option>5</option><option>6</option><option>8</option><option>10</option><option>15</option><option>20</option></select></div><div></div></div>
   <div class="f"><label class="l" for="gNote">想說的話（選填）</label><input type="text" id="gNote" maxlength="60" placeholder="例如：一樓大廳集合"></div>
-  <div class="hint">可以揪今天，也可以約兩週內的日子。所有同事都看得到，過了出發時間會移到「📜 紀錄」，保留一個月。</div>
+  <div class="hint">可以揪今天，也可以約兩週內的日子。所有同事都看得到，過了出發時間會移到「📜 紀錄」，保留 12 個月。</div>
 </div><footer><span class="err" id="gerr"></span><button class="btn" id="gcancel">取消</button><button class="btn primary" id="gsave" style="grid-column:auto">發起</button></footer></div></div>
 <div class="modal" id="pollBox" role="dialog" aria-modal="true" aria-labelledby="potitle"><div class="sheet wsheet"><header><h2 id="potitle">🗳️ 發起投票</h2><button id="poclose" aria-label="關閉">✕</button></header><div class="body">
   <div class="f"><label class="l">投什麼？</label><div class="kpick" id="pKind"><button type="button" data-k="lunch">🍱 午餐</button><button type="button" data-k="tea">🧋 下午茶</button><button type="button" data-k="food">🍜 美食・聚餐</button></div></div>
@@ -1251,7 +1252,7 @@ body.searching .side>.about,body.searching .side>.copyright{order:6}
     <div class="qrow"><input type="text" id="pO4" list="storeList" maxlength="80" placeholder="（選填）"><button type="button" class="btn sm" data-re="pO4" aria-label="換一家">🔄</button></div>
     <div class="qrow"><input type="text" id="pO5" list="storeList" maxlength="80" placeholder="（選填）"><button type="button" class="btn sm" data-re="pO5" aria-label="換一家">🔄</button></div></div>
   <div class="f"><label class="l" for="pDur">投票時間</label><select id="pDur"><option value="3">3 分鐘</option><option value="5" selected>5 分鐘</option><option value="10">10 分鐘</option><option value="15">15 分鐘</option><option value="30">30 分鐘</option><option value="60">1 小時</option><option value="180">3 小時</option><option value="1440">1 天</option><option value="4320">3 天</option></select></div>
-  <div class="hint">時間到自動公布結果；平手或沒人投票時，由骰子從最高票的店裡選一家。<br>🛡️ 防灌票：一人一票（可改票）、同暱稱只算一票、記名投票，投票開始後才出現的新身分會特別標示，發起人可以作廢可疑的票。</div>
+  <div class="hint">時間到自動公布結果；平手或沒人投票時，由骰子從最高票的店裡選一家。<br>🛡️ 防灌票：一人一票（可改票）、同暱稱只算一票、投票中記名（結束後只有管理者看得到名單），投票開始後才出現的新身分會特別標示，發起人可以作廢可疑的票。</div>
 </div><footer><span class="err" id="perr"></span><button class="btn" id="pocancel">取消</button><button class="btn primary" id="posave" style="grid-column:auto">開始投票</button></footer></div></div>
 <div class="modal" id="revBox" role="dialog" aria-modal="true" aria-labelledby="rvtitle"><div class="sheet wsheet"><header><h2 id="rvtitle">吃得怎麼樣？</h2><button id="rvclose" aria-label="關閉">✕</button></header><div class="body">
   <p id="rStore" style="font-weight:700;margin:14px 0 0"></p>
@@ -2553,10 +2554,11 @@ function pollCard(p){var K=PKINDS[p.kind],host=p.host===myId,mx=Math.max.apply(n
   if(p.ended&&p.winner){var ws=find(p.winner);h+='<div class="pres">🏆 結果：<b>'+esc(ws.name)+'</b>（'+p.count[p.winner]+' 票）'+(p.tie?'<br><small>'+(p.total?'平手，':'沒人投票，')+'由骰子決定 🎲</small>':'')+'</div>';}
   p.options.forEach(function(o){var s=find(o),c=p.count[o];
     h+='<div class="vopt'+(p.ended&&p.winner===o?' win':'')+(p.mine===o?' my':'')+'"><span class="vname">'+esc(s.name)+(p.mine===o?' ✓':'')+'</span><span>'+(p.ended?'':'<button class="btn sm'+(p.mine===o?' primary':'')+'" data-h="vote" data-p="'+esc(p.id)+'" data-s="'+esc(o)+'">'+(p.mine===o?'已投':p.mine?'改投這家':'投這家')+'</button> ')+c+' 票</span><span class="vbar"><i style="width:'+Math.round(c/mx*100)+'%"></i></span>'+
-      (p.voters[o].length?'<span class="vwho">'+p.voters[o].map(function(r){return '<span class="vw'+(r.fresh?' fresh':'')+'"'+(r.fresh?' title="投票開始後才建立的新身分，請留意是否重複投票"':'')+'>'+esc(nm(r.uid))+(r.fresh?'<b class="nw">新身分</b>':'')+(host&&r.uid!==myId?'<button data-h="void" data-p="'+esc(p.id)+'" data-u="'+esc(r.uid)+'" aria-label="作廢這票" title="作廢這票">✕</button>':'')+'</span>';}).join('')+'</span>':'')+'</div>';});
+      (p.voters[o].length&&(!p.ended||canAdmin)?'<span class="vwho">'+p.voters[o].map(function(r){return '<span class="vw'+(r.fresh?' fresh':'')+'"'+(r.fresh?' title="投票開始後才建立的新身分，請留意是否重複投票"':'')+'>'+esc(nm(r.uid))+(r.fresh?'<b class="nw">新身分</b>':'')+(host&&r.uid!==myId?'<button data-h="void" data-p="'+esc(p.id)+'" data-u="'+esc(r.uid)+'" aria-label="作廢這票" title="作廢這票">✕</button>':'')+'</span>';}).join('')+'</span>':'')+'</div>';});
   var notes=['一人一票','同暱稱只算一票','記名投票'];if(p.dups)notes.push('已合併 '+p.dups+' 張重複票');if(p.voidList.length)notes.push('作廢 '+p.voidList.length+' 張');
+  if(p.ended&&!canAdmin)notes.push('結束後不顯示投票人名單');
   h+='<div class="shield">🛡️ '+notes.join('・')+(host&&!p.ended?'<br>你是發起人：看到可疑的票可以按名字旁的 ✕ 作廢':'')+'</div>';
-  if(host&&p.voidList.length)h+='<div class="vwho" style="margin-top:6px">已作廢：'+p.voidList.map(function(r){return '<span class="vw void">'+esc(nm(r.uid))+'<button data-h="unvoid" data-p="'+esc(p.id)+'" data-u="'+esc(r.uid)+'" title="恢復這票">↩︎</button></span>';}).join('')+'</div>';
+  if(host&&!p.ended&&p.voidList.length)h+='<div class="vwho" style="margin-top:6px">已作廢：'+p.voidList.map(function(r){return '<span class="vw void">'+esc(nm(r.uid))+'<button data-h="unvoid" data-p="'+esc(p.id)+'" data-u="'+esc(r.uid)+'" title="恢復這票">↩︎</button></span>';}).join('')+'</div>';
   h+='<div class="acts">'+(p.ended&&p.winner?'<button class="btn primary sm" data-h="see" data-s="'+esc(p.winner)+'">看這家</button><button class="btn sm" data-h="grpwin" data-s="'+esc(p.winner)+'" data-k="'+esc(p.kind)+'">🙋 揪團去吃</button>':'')+(host&&!p.ended?'<button class="btn sm" data-h="endpoll" data-p="'+esc(p.id)+'">提早結束</button>':'')+'</div></div>';
   return h;}
 var histPer='31';
@@ -2574,7 +2576,7 @@ function histHTML(){
   var f=histFilter,rows=histRows(),months=histMonths();
   var ng=0,ok=0,np=0,cnt={};rows.forEach(function(r){if(r.type==='g'){ng++;if(!r.g.cancelled&&r.g.members.length>1)ok++;if(!r.g.cancelled&&r.g.storeId)cnt[r.g.storeId]=(cnt[r.g.storeId]||0)+1;}else{np++;if(r.p.winner&&r.p.total)cnt[r.p.winner]=(cnt[r.p.winner]||0)+1;}});
   var fav=Object.keys(cnt).sort(function(a,b){return cnt[b]-cnt[a];})[0];
-  var h='<div class="hbar"><select id="histPer" aria-label="選擇期間"><option value="31">近 '+HIST_DAYS+' 天</option>'+months.map(function(m){return '<option value="'+m+'"'+(histPer===m?' selected':'')+'>'+m.slice(0,4)+' 年 '+(+m.slice(5))+' 月</option>';}).join('')+'</select><button class="btn sm" data-h="export"'+(rows.length?'':' disabled')+'>⬇️ 下載紀錄（Excel）</button></div>';
+  var h='<div class="hbar"><select id="histPer" aria-label="選擇期間"><option value="31">近 '+HIST_DAYS+' 天</option>'+months.map(function(m){return '<option value="'+m+'"'+(histPer===m?' selected':'')+'>'+m.slice(0,4)+' 年 '+(+m.slice(5))+' 月</option>';}).join('')+'</select>'+(canAdmin?'<button class="btn sm" data-h="export"'+(rows.length?'':' disabled')+'>⬇️ 下載紀錄（Excel）</button>':'')+'</div>';
   h+='<div class="hfilt">'+[['all','全部'],['grp','🙋 揪團'],['poll','🗳️ 投票'],['me','👤 我參與的']].map(function(x){return '<button class="chip'+(f===x[0]?' on':'')+'" data-h="hf" data-f="'+x[0]+'">'+x[1]+'</button>';}).join('')+'</div>';
   h+='<div class="hsum">'+perLabel()+(f==='me'?'（我參與的）':'')+'：揪團 <b>'+ng+'</b> 次'+(ng?'（成團 '+ok+'）':'')+'・投票 <b>'+np+'</b> 次'+(fav?'<br>最常一起去：<b>'+esc(find(fav).name)+'</b>（'+cnt[fav]+' 次）':'')+'</div>';
   if(!rows.length)h+='<p class="hempty">這段時間還沒有紀錄。</p>';
@@ -2583,10 +2585,11 @@ function histHTML(){
     if(r.type==='g'){var g=r.g,s=g.storeId?find(g.storeId):null,K=GKINDS[g.kind];
       h+='<div class="hrow'+(g.cancelled?' dim':'')+'"><span class="hk">'+K.e+'</span><div><b>'+esc(g.time)+'・'+(s?esc(s.name):'地點待定')+'</b>'+(g.cancelled?'<span class="ktag">已取消</span>':'')+'<small>'+K.n+'揪團・'+g.members.length+' 人：'+g.members.map(function(u){return esc(nm(u));}).join('、')+'</small></div><span class="hact">'+(s?'<button class="btn sm" data-h="regrp" data-s="'+esc(s.id)+'" data-k="'+g.kind+'">再揪一次</button>':'')+'</span></div>';}
     else{var p=r.p,K2=PKINDS[p.kind],w=p.winner?find(p.winner):null;
-      h+='<div class="hrow"><span class="hk">🗳️</span><div><b>'+esc(p.title)+(w&&p.total?' → 🏆 '+esc(w.name):'')+'</b><small>'+K2.e+' '+K2.n+'・共 '+p.total+' 票：'+p.options.map(function(o){return esc(find(o).name)+' '+p.count[o];}).join('・')+'・發起人 '+esc(nm(p.host))+(p.voidList.length?'・作廢 '+p.voidList.length:'')+'</small></div><span class="hact">'+(w?'<button class="btn sm" data-h="see" data-s="'+esc(w.id)+'">看店家</button>':'')+'</span></div>';}});
-  return h+'<p class="hnote">網站上保留最近 12 個月的紀錄。想永久保存，可以按「下載紀錄」存成 Excel 檔。</p>';
+      h+='<div class="hrow"><span class="hk">🗳️</span><div><b>'+esc(p.title)+(w&&p.total?' → 🏆 '+esc(w.name):'')+'</b><small>'+K2.e+' '+K2.n+'・共 '+p.total+' 票：'+p.options.map(function(o){return esc(find(o).name)+' '+p.count[o]+(canAdmin&&p.voters[o].length?'（'+p.voters[o].map(function(v){return esc(nm(v.uid));}).join('、')+'）':'');}).join('・')+'・發起人 '+esc(nm(p.host))+(p.voidList.length?'・作廢 '+p.voidList.length:'')+(p.mine&&find(p.mine)?'・你投了 '+esc(find(p.mine).name):'')+'</small></div><span class="hact">'+(w?'<button class="btn sm" data-h="see" data-s="'+esc(w.id)+'">看店家</button>':'')+'</span></div>';}});
+  return h+'<p class="hnote">網站上保留最近 12 個月的紀錄。'+(canAdmin?'你是管理者：看得到完整投票名單，可按「下載紀錄」存成 Excel 檔永久保存。':'投票結束後只顯示結果和票數，不顯示誰投了哪家。')+'</p>';
 }
 function exportHist(){
+  if(!canAdmin){toast('只有管理者可以下載紀錄');return;}
   var rows=histRows();if(!rows.length){toast('這段時間沒有紀錄');return;}
   var q=function(v){v=String(v==null?'':v);return /[",\n]/.test(v)?'"'+v.replace(/"/g,'""')+'"':v;};
   var out=[['日期','時間','類型','種類','店家／題目','結果','人數／票數','名單／各店票數','發起人','備註']];
