@@ -690,7 +690,7 @@ header{grid-column:1/-1;display:flex;align-items:center;gap:16px;padding:12px 22
 .brand img{height:26px;width:auto;display:block}
 .brand .sep{width:1px;height:30px;background:var(--line)}
 .titles{min-width:0}
-.langsel{display:inline-flex;align-items:center;gap:4px;margin-left:10px;border:1px solid var(--line,#D5D5D5);border-radius:var(--r);padding:0 4px 0 8px;height:36px;font-size:13px;flex:none;background:#fff}.langsel select{border:0;background:transparent;font:inherit;font-weight:700;padding:6px 2px;cursor:pointer;outline:none}
+.langsel{position:relative;display:inline-flex;align-items:center;justify-content:center;margin-left:10px;border:1px solid #000;border-radius:var(--r);width:38px;height:38px;font-size:18px;flex:none;background:#fff;cursor:pointer}.langsel:hover,.langsel:focus-within{background:var(--yellow,#FAF054)}.langsel select{position:absolute;inset:0;width:100%;height:100%;opacity:0;cursor:pointer;font-size:16px}
 .enn{display:block;font-size:12px;font-weight:500;color:var(--muted);margin-top:1px}.dhero .enn{font-size:14px;margin-top:2px}.v .rom{display:block;font-size:12.5px;color:var(--muted);margin-top:2px}
 html[lang=en] .hbtn,html[lang=ja] .hbtn{font-size:13px;padding:8px 10px}
 html[lang=en] .titles p,html[lang=ja] .titles p{display:none}
@@ -703,7 +703,11 @@ html[lang=en] .titles h1 .pre,html[lang=ja] .titles h1 .pre{display:none}html[la
 .lgnote{margin:16px 0 0;font-size:12px;color:var(--muted);line-height:1.6}
 @media (max-width:860px){#langBox{align-items:center;padding:16px}}
 @media (max-width:1600px){.titles h1 .pre,.titles p{display:none}.titles{flex:none}}
-@media (max-width:860px){.hbreak{display:block;flex-basis:100%;height:0;order:3}.langsel{order:5;height:40px;padding:0 2px 0 6px}.langsel select{max-width:78px}header .search{order:4;flex:1 1 200px;flex-basis:calc(100% - 140px)!important}}
+#nickTxt{display:inline-block;max-width:9em;overflow:hidden;text-overflow:ellipsis;vertical-align:bottom}
+@media (min-width:861px){.search{min-width:170px}header .hbtn{flex:none}}
+@media (min-width:861px) and (max-width:1750px){header .hbtn{flex-direction:column;gap:1px;padding:4px 9px;min-width:54px;justify-content:center;line-height:1.1}header .hbtn .t{margin-left:0;display:block;font-size:11.5px;font-weight:600}header .hbtn .pbadge{position:absolute;top:-7px;right:-7px}header .hbtn{position:relative}}
+@media (min-width:861px) and (max-width:1200px){header .hbtn{padding:4px 6px;min-width:48px}header .hbtn .t{font-size:10.5px}#nickTxt{max-width:5em}.langsel{margin-left:4px}.brand .sep{display:none}}
+@media (max-width:860px){.hbreak{display:block;flex-basis:100%;height:0;order:3}.langsel{order:5;width:40px;height:40px;margin-left:0}header .search{order:4;flex:1 1 200px;flex-basis:calc(100% - 60px)!important}}
 .titles h1{margin:0;font-size:19px;font-weight:700;white-space:nowrap;letter-spacing:.02em}
 .titles p{margin:2px 0 0;font-size:12px;color:var(--muted)}
 .search{flex:1;max-width:420px;margin-left:auto;position:relative}
@@ -1089,7 +1093,7 @@ body.searching .side>.about,body.searching .side>.copyright{order:6}
     <div class="brand"><img src="assets/ALP_Logo_Wordmark_Black.png" alt="ALP 永聯物流開發"><span class="sep"></span></div>
     <div class="titles"><h1><span class="pre">北大辦公室周邊</span><span class="hl">美食地圖</span></h1><p>附近有什麼好吃的？一起探索！</p></div>
     <i class="hbreak" aria-hidden="true"></i>
-    <label class="langsel notr" title="Language / 語言 / 言語"><span aria-hidden="true">🌐</span><select id="langSel" aria-label="Language"><option value="zh">中文</option><option value="en">EN</option><option value="ja">日本語</option></select></label>
+    <label class="langsel notr" title="語言 / Language / 言語" data-tip="語言 / Language / 言語"><span aria-hidden="true">🌐</span><select id="langSel" aria-label="Language"><option value="zh">中文</option><option value="en">EN</option><option value="ja">日本語</option></select></label>
     <div class="search">
       <span class="ico">🔍</span>
       <input id="q" type="search" placeholder="搜尋店名、道路或類型，例如：牛肉麵、咖啡" autocomplete="off" aria-label="搜尋店家">
