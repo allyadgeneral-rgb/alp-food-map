@@ -1,0 +1,332 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow, noarchive">
+<title>收發室｜郵件包裹簽收</title>
+<link rel="stylesheet" href="css/style.css">
+<script src="https://cdn.jsdelivr.net/npm/xlsx@0.18.5/dist/xlsx.full.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
+</head>
+<body>
+<header>
+  <h1>📮 收發室</h1>
+  <nav id="nav" style="display:none">
+    <a data-v="intake" class="on">來件登記</a>
+    <a data-v="records">簽收紀錄</a>
+    <a data-v="qr">QR Code</a>
+  </nav>
+  <div class="right" id="who"></div>
+</header>
+<main id="app"><div class="spin">載入中…</div></main>
+
+<script type="module">
+import { onDeskUser, deskLogin, deskLogout, watchRange, addItems, deleteItem, getAccessKey, setAccessKey, getUsageCounts } from "./js/store.js";
+import { UNITS } from "./js/config.js";
+import { $, esc, today, addDays, unitOptions, unitByName, statusTag, friendlyError } from "./js/ui.js";
+
+const S = {
+  view: "intake", user: null,
+  intake: { date: today(), unit: "", type: "信件", last: [], lastText: "", err: "", busy: false },
+  rec: { unit: "all", from: addDays(today(), -6), to: today() },
+  items: [], loaded: false, err: "", unsub: null, rangeKey: ""
+};
+
+/* ---------- 資料訂閱：依目前畫面需要的日期範圍 ---------- */
+function subscribe() {
+  const [from, to] = S.view === "records" ? [S.rec.from, S.rec.to] : [S.intake.date, S.intake.date];
+  const key = from + "|" + to;
+  if (key === S.rangeKey && S.unsub) return;
+  if (S.unsub) S.unsub();
+  S.rangeKey = key; S.loaded = false; S.items = [];
+  S.unsub = watchRange(from, to, (items) => { S.items = items; S.loaded = true; S.err = ""; renderBody(); },
+    (e) => { S.err = friendlyError(e); renderBody(); });
+}
+
+/* ---------- 登入 ---------- */
+function renderLogin(msg) {
+  $("#nav").style.display = "none"; $("#who").innerHTML = "";
+  $("#app").className = "";
+  $("#app").innerHTML = `<div class="card"><h2>收發室登入</h2>${msg ? `<div class="banner err">${esc(msg)}</div>` : ""}
+    <label class="f">帳號（Email）</label><input type="email" id="l-email" autocomplete="username">
+    <label class="f">密碼</label><input type="password" id="l-pw" autocomplete="current-password">
+    <button class="primary" id="l-go" style="width:100%;margin-top:14px">登入</button></div>`;
+  const go = async () => {
+    $("#l-go").disabled = true;
+    try { await deskLogin($("#l-email").value.trim(), $("#l-pw").value); }
+    catch (e) { renderLogin(friendlyError(e)); }
+  };
+  $("#l-go").onclick = go;
+  $("#l-pw").onkeydown = (e) => { if (e.key === "Enter") go(); };
+}
+
+/* ---------- 版面 ---------- */
+function setView(v) {
+  S.view = v;
+  document.querySelectorAll("#nav a").forEach((a) => a.classList.toggle("on", a.dataset.v === v));
+  renderShell();
+}
+function renderShell() {
+  $("#nav").style.display = "";
+  $("#who").innerHTML = `<span>${esc(S.user.email)}</span><button id="logout">登出</button>`;
+  $("#logout").onclick = () => deskLogout();
+  $("#app").className = S.view === "intake" ? "" : "wide";
+  if (S.view === "intake") renderIntake();
+  else if (S.view === "records") renderRecords();
+  else renderQR();
+  if (S.view !== "qr") subscribe();
+}
+function renderBody() {
+  if (S.view === "intake") renderIntakeList();
+  else if (S.view === "records") renderRecordsBody();
+}
+
+/* ---------- 來件登記 ---------- */
+function renderIntake() {
+  const s = S.intake;
+  $("#app").innerHTML = `<div class="card"><h2>登記今日來件</h2>
+    <div class="row"><div><label class="f">日期</label><input type="date" id="i-date" value="${esc(s.date)}"></div>
+    <div><label class="f">公司／部門單位</label><select id="i-unit">${unitOptions(s.unit)}</select></div></div>
+    <label class="f">類型</label><div class="seg" id="i-type"><button data-t="信件" class="${s.type === "信件" ? "on" : ""}">✉️ 信件</button><button data-t="包裹" class="${s.type === "包裹" ? "on" : ""}">📦 包裹</button></div>
+    <label class="f">寄件人（一行一個；一次貼上多行就會一次登記多件）</label>
+    <textarea id="i-sender" rows="4" placeholder="台北地方法院&#10;國稅局&#10;DHL – Acme"></textarea>
+    <label class="f">備註（會套用到這次登記的每一件，可空白）</label><input type="text" id="i-note" placeholder="例：掛號 123456／2 箱">
+    <button class="primary" id="i-add" style="width:100%;margin-top:14px;padding:12px">登記並產生編號</button>
+    <div class="muted" style="text-align:center;margin-top:6px;font-size:13px">Ctrl + Enter 也可以直接登記</div>
+    <div id="i-msg"></div></div>
+    <div class="card"><h3>📢 取件通知</h3><p class="muted" style="margin:-4px 0 10px">自動整理這天還沒簽收的信件／包裹，按「複製」後貼到群組即可。</p>
+      <div id="i-notice"></div></div>
+    <div class="card"><h3>本日已登記 <span class="count" id="i-count">0</span></h3><div id="i-list"><div class="spin">載入中…</div></div></div>`;
+  $("#i-date").onchange = (e) => { s.date = e.target.value || today(); s.last = []; renderIntakeMsg(); subscribe(); };
+  $("#i-unit").onchange = (e) => { s.unit = e.target.value; };
+  document.querySelectorAll("#i-type button").forEach((b) => b.onclick = () => {
+    s.type = b.dataset.t; document.querySelectorAll("#i-type button").forEach((x) => x.classList.toggle("on", x === b));
+  });
+  const lines = () => $("#i-sender").value.split(/\r?\n/).map((x) => x.trim()).filter(Boolean);
+  const label = () => { const n = lines().length; $("#i-add").textContent = n > 1 ? `登記 ${n} 件並產生編號` : "登記並產生編號"; };
+  const add = async () => {
+    if (s.busy) return;
+    const senders = lines(), note = $("#i-note").value.trim();
+    if (!s.unit) { s.err = "請選擇公司／部門單位"; renderIntakeMsg(); return; }
+    if (!senders.length) { s.err = "請輸入寄件人"; renderIntakeMsg(); $("#i-sender").focus(); return; }
+    if (senders.length > 100) { s.err = "一次最多登記 100 件，請分批登記"; renderIntakeMsg(); return; }
+    if (senders.some((x) => x.length > 100)) { s.err = "有一行寄件人太長（超過 100 字），請檢查是否少了換行"; renderIntakeMsg(); return; }
+    s.busy = true; $("#i-add").disabled = true; $("#i-add").textContent = "登記中…";
+    try {
+      const r = await addItems({ date: s.date, unit: s.unit, type: s.type, senders, note });
+      s.err = ""; s.last = r; s.lastText = `${s.unit}・${s.type}・共 ${r.length} 件`;
+      $("#i-sender").value = ""; $("#i-note").value = ""; $("#i-sender").focus();
+    } catch (e) { s.err = friendlyError(e); }
+    s.busy = false; $("#i-add").disabled = false; label(); renderIntakeMsg();
+  };
+  $("#i-add").onclick = add;
+  $("#i-sender").addEventListener("input", label);
+  $("#i-sender").addEventListener("keydown", (e) => { if (e.key === "Enter" && (e.ctrlKey || e.metaKey) && !e.isComposing) { e.preventDefault(); add(); } });
+  $("#i-note").addEventListener("keydown", (e) => { if (e.key === "Enter" && !e.isComposing) { e.preventDefault(); add(); } });
+  renderIntakeMsg(); renderIntakeList();
+}
+function renderIntakeMsg() {
+  const s = S.intake, el = $("#i-msg"); if (!el) return;
+  const r = s.last || [];
+  if (s.err) { el.innerHTML = `<div class="banner err" style="margin-top:12px">${esc(s.err)}</div>`; return; }
+  if (!r.length) { el.innerHTML = ""; return; }
+  const big = r.length === 1 ? r[0].code : `${r[0].code} ～ ${r[r.length - 1].code}`;
+  el.innerHTML = `<div class="banner ok" style="margin-top:12px;text-align:center">請在信封／包裹寫上編號<div class="newcode"${r.length > 1 ? ' style="font-size:30px"' : ""}>${esc(big)}</div><div class="muted">${esc(s.lastText)}</div>
+    ${r.length > 1 ? `<div class="codes">${r.map((x) => `<div><b>${esc(x.code)}</b>　${esc(x.sender)}</div>`).join("")}</div>` : ""}</div>`;
+}
+/* ---------- 取件通知：依單位統計還沒簽收的件數，產生可複製的文字 ---------- */
+function noticeText() {
+  const pend = S.items.filter((i) => i.date === S.intake.date && i.status === "待簽收");
+  const lines = UNITS.map((u) => {
+    const mine = pend.filter((i) => i.unit === u.name);
+    const l = mine.filter((i) => i.type !== "包裹").length, k = mine.filter((i) => i.type === "包裹").length;
+    const parts = [l ? `信件: ${l}` : "", k ? `包裹: ${k}` : ""].filter(Boolean);
+    return parts.length ? `${u.name}--${parts.join("；")}` : "";
+  }).filter(Boolean);
+  return lines.length ? lines.join("\n") + "\n請以上部門窗口盡速來取件，謝謝。" : "";
+}
+function renderNotice() {
+  const el = $("#i-notice"); if (!el) return;
+  if (!S.loaded) { el.innerHTML = '<div class="spin">載入中…</div>'; return; }
+  const t = noticeText();
+  if (!t) { el.innerHTML = '<div class="empty">這天沒有待領取的信件／包裹</div>'; return; }
+  el.innerHTML = `<div class="notice-box" id="i-notice-text">${esc(t)}</div>
+    <button class="primary" id="i-copy" style="width:100%;margin-top:10px">📋 複製通知</button>`;
+  $("#i-copy").onclick = async () => {
+    const b = $("#i-copy");
+    let ok = false;
+    try { await navigator.clipboard.writeText(t); ok = true; } catch (e) {
+      // 舊瀏覽器備援：選取文字後複製
+      const ta = document.createElement("textarea"); ta.value = t; document.body.appendChild(ta); ta.select();
+      try { ok = document.execCommand("copy"); } catch (e2) {}
+      ta.remove();
+    }
+    b.textContent = ok ? "✓ 已複製，可以貼上了" : "無法自動複製，請手動選取上方文字";
+    setTimeout(() => { if ($("#i-copy") === b) b.textContent = "📋 複製通知"; }, 2500);
+  };
+}
+function renderIntakeList() {
+  renderNotice();
+  const el = $("#i-list"); if (!el) return;
+  const items = S.items.filter((i) => i.date === S.intake.date).sort((a, b) => b.seq - a.seq);
+  $("#i-count").textContent = items.length;
+  if (S.err) { el.innerHTML = `<div class="banner err">${esc(S.err)}</div>`; return; }
+  if (!S.loaded) { el.innerHTML = '<div class="spin">載入中…</div>'; return; }
+  if (!items.length) { el.innerHTML = '<div class="empty">尚未登記</div>'; return; }
+  el.innerHTML = items.map((i) => `<div class="it"><span class="code">${esc(i.code)}</span><span class="tag type">${esc(i.type)}</span>
+    <div class="grow"><b>${esc(i.unit)}</b>　${esc(i.sender)}${i.note ? ` <span class="muted">・${esc(i.note)}</span>` : ""}${i.signer ? ` <span class="muted">（${esc(i.signer)}）</span>` : ""}</div>
+    ${statusTag(i.status)}${i.status === "待簽收" ? ` <button class="small" data-del="${esc(i.id)}" data-code="${esc(i.code)}">刪除</button>` : ""}</div>`).join("");
+  el.querySelectorAll("[data-del]").forEach((b) => b.onclick = async () => {
+    if (b.dataset.armed !== "1") { b.dataset.armed = "1"; b.textContent = "確定刪除？"; return; }
+    b.disabled = true;
+    try { await deleteItem(b.dataset.del); } catch (e) { S.err = friendlyError(e); renderIntakeList(); }
+  });
+}
+
+/* ---------- 簽收紀錄（依單位分開；已領取在上、未領取／退回在下） ---------- */
+function renderRecords() {
+  const r = S.rec;
+  $("#app").innerHTML = `<div class="filters">
+      <div><label class="f">起日</label><input type="date" id="r-from" value="${esc(r.from)}"></div>
+      <div><label class="f">迄日</label><input type="date" id="r-to" value="${esc(r.to)}"></div>
+      <div style="min-width:auto"><button id="r-today">今天</button> <button id="r-week">近 7 天</button> <button id="r-month">近 30 天</button></div>
+      <div style="min-width:auto;margin-left:auto"><button class="primary" id="r-export">⬇ 匯出 Excel</button></div>
+    </div>
+    <div id="r-usage"></div>
+    <div class="rec-layout"><aside class="units" id="r-units"></aside>
+      <section><select class="unit-sel" id="r-unit-sel">${unitOptions(r.unit, true)}</select><div id="r-body"></div></section></div>`;
+  const setRange = (f, t) => { r.from = f; r.to = t; renderRecords(); subscribe(); };
+  $("#r-from").onchange = (e) => e.target.value && setRange(e.target.value, r.to);
+  $("#r-to").onchange = (e) => e.target.value && setRange(r.from, e.target.value);
+  $("#r-today").onclick = () => setRange(today(), today());
+  $("#r-week").onclick = () => setRange(addDays(today(), -6), today());
+  $("#r-month").onclick = () => setRange(addDays(today(), -29), today());
+  $("#r-unit-sel").onchange = (e) => { r.unit = e.target.value; renderRecordsBody(); };
+  $("#r-export").onclick = exportExcel;
+  renderRecordsBody();
+  renderUsage();
+}
+
+/* ---------- 容量提醒：估算目前資料佔免費 1 GB 的比例 ---------- */
+// 估算方式（偏保守）：每筆來件約 2 KB、每次簽收約 1 KB（含 Firebase 自動建立的索引）
+const FREE_BYTES = 1024 * 1024 * 1024, ITEM_BYTES = 2048, SIGNOFF_BYTES = 1024;
+async function renderUsage() {
+  const el = $("#r-usage"); if (!el) return;
+  const fresh = S.usage && Date.now() - S.usage.at < 10 * 60 * 1000;
+  if (!fresh) {
+    try { S.usage = { ...(await getUsageCounts()), at: Date.now() }; }
+    catch (e) { return; } // 讀不到就不顯示，不影響其他功能
+  }
+  const u = S.usage, box = $("#r-usage"); if (!box) return;
+  const pct = (u.items * ITEM_BYTES + u.signoffs * SIGNOFF_BYTES) / FREE_BYTES * 100;
+  const pctText = pct < 0.1 ? "不到 0.1%" : pct.toFixed(pct < 10 ? 1 : 0) + "%";
+  const level = pct >= 90 ? "err" : pct >= 70 ? "warn" : "";
+  const msg = level === "err" ? "　⚠️ 容量快滿了：請盡快匯出 Excel 存檔，並清理舊資料，否則之後可能無法登記。"
+    : level === "warn" ? "　⚠️ 容量已超過 70%：建議匯出舊資料存檔後清理。" : "";
+  box.innerHTML = `<div class="usage ${level}"><span>📦 目前共 <b>${u.items.toLocaleString()}</b> 筆來件紀錄・約佔免費容量 <b>${pctText}</b>${msg}</span>
+    <span class="bar"><i style="width:${Math.min(100, Math.max(pct, 0.5)).toFixed(1)}%"></i></span></div>`;
+}
+function sortItems(a, b) { return (b.date + String(b.seq).padStart(4, "0")).localeCompare(a.date + String(a.seq).padStart(4, "0")); }
+function renderRecordsBody() {
+  const body = $("#r-body"), side = $("#r-units"); if (!body) return;
+  const r = S.rec;
+  const all = S.items.filter((i) => i.date >= r.from && i.date <= r.to);
+  const cnt = {}; all.forEach((i) => { cnt[i.unit] = (cnt[i.unit] || 0) + 1; });
+  const groups = [...new Set(UNITS.map((u) => u.group))];
+  side.innerHTML = `<button data-u="all" class="${r.unit === "all" ? "on" : ""}"><span>全部單位</span><span class="count">${all.length}</span></button>` +
+    groups.map((g) => `<div class="grp">${esc(g)}</div>` + UNITS.filter((u) => u.group === g).map((u) =>
+      `<button data-u="${esc(u.name)}" class="${r.unit === u.name ? "on" : ""}"><span>${esc(u.name)}</span>${cnt[u.name] ? `<span class="count">${cnt[u.name]}</span>` : ""}</button>`).join("")).join("");
+  side.querySelectorAll("button").forEach((b) => b.onclick = () => { r.unit = b.dataset.u; $("#r-unit-sel").value = r.unit; renderRecordsBody(); });
+
+  const mine = (r.unit === "all" ? all : all.filter((i) => i.unit === r.unit)).sort(sortItems);
+  const rec = mine.filter((i) => i.status === "已領取"), notRec = mine.filter((i) => i.status !== "已領取");
+  const showUnit = r.unit === "all", u = unitByName(r.unit);
+  const table = (rows, ok) => rows.length ? `<div class="tbl-wrap"><table><thead><tr><th>日期</th><th>編號</th>${showUnit ? "<th>單位</th>" : ""}<th>類型</th><th>寄件人</th><th class="hide-sm">備註</th>${ok ? "<th>簽收人</th><th class='hide-sm'>簽收時間</th>" : "<th>狀態</th><th>回覆人</th>"}</tr></thead><tbody>` +
+    rows.map((i) => `<tr><td>${esc(i.date.slice(5))}</td><td><b>${esc(i.code)}</b></td>${showUnit ? `<td>${esc(i.unit)}</td>` : ""}<td><span class="tag type">${esc(i.type)}</span></td><td>${esc(i.sender)}</td><td class="hide-sm muted">${esc(i.note)}</td>` +
+      (ok ? `<td>${esc(i.signer)}</td><td class="hide-sm muted">${esc(i.signedAtText)}</td>` : `<td>${statusTag(i.status)}</td><td>${esc(i.signer || "—")}</td>`) + "</tr>").join("") + "</tbody></table></div>"
+    : `<div class="empty">${ok ? "無已領取紀錄" : "無未領取紀錄"}</div>`;
+  body.innerHTML = (S.err ? `<div class="banner err">${esc(S.err)}</div>` : "") + (!S.loaded && !S.err ? '<div class="card spin">載入中…</div>' : "") +
+    `<div class="card" style="padding:14px 18px"><h2 style="margin:0">${esc(u ? u.name : "全部單位")}</h2>${u && u.reps.length ? `<div class="muted">窗口：${esc(u.reps.join("、"))}</div>` : ""}
+      <div class="muted">${esc(r.from)} ～ ${esc(r.to)}　共 ${mine.length} 件・已領取 ${rec.length}・未領取 ${notRec.length}</div></div>
+    <div class="card sec-ok"><h3>✅ 已領取 <span class="count">${rec.length}</span></h3>${table(rec, true)}</div>
+    <div class="card sec-ret"><h3>↩️ 未領取／退回 <span class="count">${notRec.length}</span></h3><div class="muted" style="margin:-4px 0 8px">「退回」＝窗口簽收時沒勾；「待簽收」＝窗口還沒簽收。</div>${table(notRec, false)}</div>`;
+}
+
+/* ---------- 匯出 Excel：選單一單位→該單位；全部單位→每單位一個分頁＋總覽 ---------- */
+function unitRows(unit, items) {
+  const rec = items.filter((i) => i.status === "已領取"), ret = items.filter((i) => i.status !== "已領取");
+  const rows = [[unit + " 郵件包裹簽收紀錄"], [`期間：${S.rec.from} ～ ${S.rec.to}`], [],
+    [`【已領取】共 ${rec.length} 件`], ["日期", "編號", "類型", "寄件人", "備註", "簽收人", "簽收時間"]];
+  rec.forEach((i) => rows.push([i.date, i.code, i.type, i.sender, i.note, i.signer, i.signedAtText]));
+  if (!rec.length) rows.push(["（無）"]);
+  rows.push([], [`【未領取／退回】共 ${ret.length} 件`], ["日期", "編號", "類型", "寄件人", "備註", "狀態", "回覆人"]);
+  ret.forEach((i) => rows.push([i.date, i.code, i.type, i.sender, i.note, i.status, i.signer]));
+  if (!ret.length) rows.push(["（無）"]);
+  return rows;
+}
+function exportExcel() {
+  if (typeof XLSX === "undefined") { alert("Excel 元件載入失敗，請重新整理頁面"); return; }
+  const r = S.rec;
+  const all = S.items.filter((i) => i.date >= r.from && i.date <= r.to).sort(sortItems);
+  const units = r.unit === "all" ? UNITS.filter((u) => all.some((i) => i.unit === u.name)) : [unitByName(r.unit)];
+  if (!units.length) { alert("這段期間沒有資料"); return; }
+  const wb = XLSX.utils.book_new();
+  if (r.unit === "all") {
+    const sum = [[`期間：${r.from} ～ ${r.to}`], [], ["單位", "總件數", "已領取", "退回", "待簽收"]];
+    units.forEach((u) => { const it = all.filter((i) => i.unit === u.name); sum.push([u.name, it.length, it.filter((i) => i.status === "已領取").length, it.filter((i) => i.status === "退回").length, it.filter((i) => i.status === "待簽收").length]); });
+    const ws = XLSX.utils.aoa_to_sheet(sum); ws["!cols"] = [{ wch: 20 }, { wch: 10 }, { wch: 10 }, { wch: 10 }, { wch: 10 }];
+    XLSX.utils.book_append_sheet(wb, ws, "總覽");
+  }
+  units.forEach((u) => {
+    const ws = XLSX.utils.aoa_to_sheet(unitRows(u.name, all.filter((i) => i.unit === u.name)));
+    ws["!cols"] = [{ wch: 12 }, { wch: 10 }, { wch: 8 }, { wch: 28 }, { wch: 22 }, { wch: 18 }, { wch: 18 }];
+    XLSX.utils.book_append_sheet(wb, ws, u.name.replace(/[\[\]\*\?\/\\:]/g, "").slice(0, 31));
+  });
+  XLSX.writeFile(wb, `郵件簽收紀錄_${r.unit === "all" ? "全部單位" : r.unit}_${r.from}_${r.to}.xlsx`);
+}
+
+/* ---------- QR Code（網址含通行碼，沒有通行碼的人看不到資料） ---------- */
+function newKey() {
+  const abc = "ABCDEFGHJKLMNPQRSTUVWXYZabcdefghijkmnpqrstuvwxyz23456789", a = new Uint32Array(16);
+  crypto.getRandomValues(a);
+  return Array.from(a, (n) => abc[n % abc.length]).join("");
+}
+async function renderQR() {
+  $("#app").innerHTML = '<div class="spin">載入中…</div>';
+  let k = "";
+  try {
+    k = await getAccessKey();
+    if (!k) { k = newKey(); await setAccessKey(k); }
+  } catch (e) {
+    $("#app").innerHTML = `<div class="card"><div class="banner err">${esc(friendlyError(e))}</div></div>`; return;
+  }
+  if (S.view !== "qr") return;
+  const url = new URL("index.html", location.href).href + "?k=" + encodeURIComponent(k);
+  $("#app").innerHTML = `<div class="card" style="max-width:520px;margin:0 auto;text-align:center"><h2>簽收表單 QR Code</h2>
+    <p class="muted">印出貼在收發室，同事掃描後選單位、選窗口、勾選已領取的信件／包裹即可，不用登入。</p>
+    <div class="qr-box" id="qr"></div>
+    <p class="muted no-print">在 QR Code 上按右鍵 →「另存圖片」，或用瀏覽器列印此頁。<br>這個 QR Code 含通行碼，請只貼在公司內部，不要公開分享網址。</p>
+    <div class="no-print" style="margin-top:16px;border-top:1px solid var(--line,#e5e2da);padding-top:14px">
+      <p class="muted">QR Code 外流時可以更換：更換後舊的 QR Code 會立刻失效，要重新列印。</p>
+      <button id="rekey">更換 QR Code</button></div></div>`;
+  if (typeof QRCode !== "undefined") new QRCode($("#qr"), { text: url, width: 260, height: 260, correctLevel: QRCode.CorrectLevel.M });
+  const btn = $("#rekey"); let armed = false;
+  btn.onclick = async () => {
+    if (!armed) { armed = true; btn.textContent = "確定更換？舊 QR Code 會失效（再按一次）"; btn.classList.add("danger"); return; }
+    btn.disabled = true; btn.textContent = "更換中…";
+    try { await setAccessKey(newKey()); renderQR(); }
+    catch (e) { btn.disabled = false; btn.textContent = friendlyError(e); }
+  };
+}
+
+/* ---------- 啟動 ---------- */
+document.querySelectorAll("#nav a").forEach((a) => a.onclick = () => setView(a.dataset.v));
+onDeskUser((u) => {
+  S.user = u;
+  if (!u) { if (S.unsub) { S.unsub(); S.unsub = null; S.rangeKey = ""; } renderLogin(""); }
+  else renderShell();
+});
+</script>
+</body>
+</html>
